@@ -39,7 +39,7 @@
     {"@type": "PostalAddress", "streetAddress": "07A-121, Hiranandani Lightbridge, 113 Saki Vihar Road, Powai", "addressLocality": "Mumbai", "postalCode": "400072", "addressCountry": "IN"},
     {"@type": "PostalAddress", "addressLocality": "Muscat", "addressCountry": "OM"}
   ],
-  "contactPoint": {"@type": "ContactPoint", "email": "creative@yellowproductions.co.in", "contactType": "New Business", "telephone": "+91-9999993241"},
+  "contactPoint": {"@type": "ContactPoint", "email": "creative@yellowproductions.co.in", "contactType": "New Business", "telephone": "+91-7738225550"},
   "sameAs": ["https://www.instagram.com/yellowproductions_/", "https://www.behance.net/marketingwithyellow"],
   "subOrganization": [
     {"@type": "Organization", "name": "Yellow Productions", "location": "Mumbai, India"},
@@ -180,9 +180,10 @@
   .hero-phone .ch{color:#b88}
   .hero-cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin-top:2rem}
   .hero-cta-row .hero-phone{margin-top:0}
-  .hero-call{display:inline-flex;align-items:center;color:#fff;font-family:var(--mono);font-size:14px;letter-spacing:.03em;transition:color .2s ease}
-  .hero-call b{font-weight:600;margin-left:.4em}
-  .hero-call:hover{color:var(--yellow)}
+  .hero-call{display:inline-flex;align-items:center;gap:.5rem;padding:.95rem 1.5rem;border:1px solid var(--yellow);border-radius:999px;color:#fff;font-family:var(--mono);font-size:clamp(14px,1.3vw,17px);letter-spacing:.03em;transition:background .25s ease,color .25s ease}
+  .hero-call b{color:var(--yellow);font-weight:700;margin-left:.3em;letter-spacing:.04em}
+  .hero-call:hover{background:var(--yellow);color:var(--ink)}
+  .hero-call:hover b{color:var(--ink)}
   .hero-ghost{display:inline-flex;align-items:center;gap:.5rem;padding:.95rem 1.5rem;border:1px solid rgba(255,255,255,.45);color:#fff;font-weight:600;font-size:clamp(15px,1.5vw,19px);letter-spacing:-.01em;transition:background .25s ease,color .25s ease,border-color .25s ease}
   .hero-ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
   .trust-stats{margin-top:3.2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;border-top:1px solid var(--line-dark);padding-top:2.2rem}
@@ -388,6 +389,8 @@
   .contact-grid{margin-top:2.4rem;display:flex;flex-wrap:wrap;gap:2.4rem}
   .cg .cg-l{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:.5rem}
   .cg .cg-v{font-size:15px;line-height:1.5;color:#fff}
+  .cg .cg-phone{display:inline-block;color:var(--yellow);font-weight:600;font-size:17px;letter-spacing:.02em;transition:opacity .2s ease}
+  .cg .cg-phone:hover{opacity:.85}
 
   /* ===== FOOTER ===== */
   footer{background:var(--pure-black);color:#fff;border-top:1px solid var(--line-dark);padding:3rem 0 2.4rem;position:relative;z-index:2}
@@ -541,7 +544,7 @@
       <div class="reveal hero-cta-row">
         <a href="#contact" class="hero-phone" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});return false;">Start a project <span class="ch">&#8594;</span></a>
         <a href="/work" class="hero-ghost">See the work</a>
-        <a href="tel:+919999993241" class="hero-call">or call <b>+91 99999 93241</b></a>
+        <a href="tel:+917738225550" class="hero-call">or call <b>+91 77382 25550</b></a>
       </div>
     </div>
   </header>
@@ -747,7 +750,7 @@
           <div class="gco-meta">Delhi, India</div>
           <p class="gco-desc">A design-led studio — brand strategy, social and digital, outdoor and stall design, and print production, all held to a sharp point of view.</p>
           <span class="gco-tag">Strategy &middot; Social &middot; Outdoor &middot; Print</span>
-          <a class="gco-phone" href="tel:+917797675938">+91 77976 75938</a>
+          <a class="gco-phone" href="tel:+917738225550">+91 77382 25550</a>
           <a class="gco-visit" href="/perkyowl">Visit Perky Owl Designs &#8594;</a>
         </div>
 
@@ -942,7 +945,7 @@
       <h2 class="reveal">If you're ready to scale, <span class="y">we're ready to build.</span></h2>
       <a href="mailto:creative@yellowproductions.co.in" class="contact-mail reveal">Email us at creative@yellowproductions.co.in <span class="ar">&#8599;</span></a>
       <div class="contact-grid reveal">
-        <div class="cg"><div class="cg-l">India</div><div class="cg-v">+91 99999 93241<br/>Powai, Mumbai 72</div></div>
+        <div class="cg"><div class="cg-l">India</div><div class="cg-v"><a class="cg-phone" href="tel:+917738225550">+91 77382 25550</a><br/>Powai, Mumbai 72</div></div>
         <div class="cg"><div class="cg-l">Oman</div><div class="cg-v">+968 7729 0411<br/>Muscat</div></div>
         <div class="cg"><div class="cg-l">Email</div><div class="cg-v">creative@<br/>yellowproductions.co.in</div></div>
       </div>
@@ -986,7 +989,7 @@
             <h4>Studio</h4>
             <address class="foot-addr">
               <a href="mailto:creative@yellowproductions.co.in">creative@yellowproductions.co.in</a>
-              <a href="tel:+919999993241">+91 99999 93241</a>
+              <a href="tel:+917738225550">+91 77382 25550</a>
               <span class="foot-offices">Mumbai &middot; Delhi &middot; Muscat</span>
             </address>
             <div class="foot-social">
