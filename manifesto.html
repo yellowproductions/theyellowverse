@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Why The Yellowverse Exists — A Creative Agency Built Around Execution</title>
-<meta name="description" content="The story behind The Yellowverse — why we built a creative &amp; branding agency where strategy, design, production and execution live in one system, across Mumbai, Delhi and Muscat. No business-development teams. Just the work.">
+<meta name="description" content="The story behind The Yellowverse — why we built a creative &amp; branding agency where strategy, design, production and execution live in one system, across Mumbai, Delhi and Muscat.">
 <meta name="keywords" content="The Yellowverse story, creative agency manifesto, branding agency Mumbai, creative agency Oman, strategy to execution agency">
 <link rel="canonical" href="https://theyellowverse.com/manifesto">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -51,26 +51,126 @@
   .lg-btn:hover{background:#fff}
   .lg-foot{background:var(--black);color:#fff;padding:3rem 2rem 2rem}
   .lg-foot-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem}
-  @media(max-width:760px){.lg-foot-in{grid-template-columns:1fr 1fr}}
+  @media(max-width:760px){.lg-foot-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.6rem 1.2rem}.lg-foot-in>*:first-child{grid-column:1/-1}.lg-foot{padding:2.6rem 1.3rem 1.8rem}}
   .lg-foot h4{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);margin-bottom:.9rem}
   .lg-foot a{display:block;color:rgba(255,255,255,.72);text-decoration:none;font-size:14px;margin-bottom:.5rem}
   .lg-foot a:hover{color:#fff}
   .lg-foot .logo{color:#fff;margin-bottom:.8rem}
   .lg-foot-tag{color:rgba(255,255,255,.6);font-size:14px;max-width:34ch}
   .lg-foot-bottom{max-width:1080px;margin:2.2rem auto 0;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.12);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+  /* ===== NAV ===== */
+  nav#nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .35s ease,box-shadow .35s ease;background:transparent}
+  nav#nav.solid{background:rgba(251,250,247,.95);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line-light,rgba(0,0,0,.13))}
+  nav#nav.on-hero{background:transparent}
+  nav#nav.on-hero .nav-links a,nav#nav.on-hero .logo,nav#nav.on-hero .burger,nav#nav.on-hero .grp-label{color:#fff}
+  .nav-in{max-width:1440px;margin:0 auto;padding:1.05rem 2.2rem;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:-.02em;line-height:1}
+  .logo .sun{width:15px;height:15px;border-radius:50%;background:var(--yellow);flex:none;box-shadow:0 0 14px rgba(255,212,0,.45)}
+  .logo .lg-text{display:flex;flex-direction:row;gap:.34em;font-size:13px;letter-spacing:.08em;line-height:1}
+  .nav-links{display:flex;gap:2.3rem;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav-links a{transition:color .2s ease}
+  .nav-links a:hover{color:var(--yellow)}
+  .nav-links a.here{color:var(--yellow)}
+
+  .grp{position:relative} .grp-menu::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:.9rem}
+  .grp-label{cursor:pointer;display:flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .grp-label .caret{font-size:8px;transition:transform .25s ease}
+  .grp:hover .grp-label .caret{transform:rotate(180deg)}
+  .grp-menu{position:absolute;top:calc(100% + .8rem);left:50%;transform:translateX(-50%) translateY(-6px);
+    background:#0a0a0a;border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:.5rem;min-width:240px;
+    opacity:0;visibility:hidden;transition:opacity .22s ease,transform .22s ease;box-shadow:0 22px 50px -16px rgba(0,0,0,.6);z-index:120}
+  .grp:hover .grp-menu{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+  .grp-menu a{display:block;padding:.7rem .9rem;border-radius:8px;color:#fff!important;transition:background .18s ease}
+  .grp-menu a:hover{background:rgba(255,255,255,.07)}
+  .grp-menu .gm-name{font-family:var(--display);font-size:13.5px;font-weight:600;letter-spacing:0;text-transform:none}
+  .grp-menu .gm-loc{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:#8d8d86;margin-top:.15rem}
+  .burger{display:none;font-family:var(--mono);font-size:13px;letter-spacing:.06em;cursor:pointer;background:none;border:none;color:inherit;padding:.3rem .1rem}
+
+  /* ===== MOBILE DRAWER ===== */
+  .drawer{position:fixed;inset:0;z-index:200;background:var(--black);display:flex;flex-direction:column;
+    padding:1.6rem 1.6rem 2.4rem;opacity:0;visibility:hidden;transform:translateY(-12px);
+    transition:opacity .32s ease,transform .32s ease,visibility .32s}
+  .drawer.open{opacity:1;visibility:visible;transform:none}
+  .drawer-top{display:flex;justify-content:space-between;align-items:center;flex:none}
+  .drawer-close{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:none;border:none;cursor:pointer;padding:.3rem}
+  .drawer-links{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.1rem}
+  .drawer-links a{font-family:var(--serif);font-weight:360;font-size:clamp(32px,9.5vw,48px);letter-spacing:-.03em;color:#fff;padding:.3rem 0;transition:color .2s ease}
+  .drawer-links a:hover,.drawer-links a.here{color:var(--yellow)}
+  .drawer-foot{flex:none;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+  body.nav-locked{overflow:hidden}
+  /* drawer: show The Group expanded (phones have no hover) */
+  .drawer .grp{position:static}
+  .drawer .grp-label{display:inline-flex;align-items:center;font-family:var(--serif);font-weight:360;font-size:clamp(30px,8vw,46px);letter-spacing:-.03em;color:#fff;text-transform:none;padding:.26rem 0;cursor:default}
+  .drawer .grp-label .caret{display:none}
+  .drawer .grp-menu{position:static;opacity:1;visibility:inherit;transform:none;background:none;border:none;box-shadow:none;padding:0;min-width:0}
+  .drawer .grp-menu::before{display:none}
+  .drawer .grp-menu a{padding:.18rem 0 .18rem 1.2rem;color:var(--gray-light)!important}
+  .drawer .grp-menu a:hover{color:var(--yellow)!important}
+  .drawer .grp-menu .gm-name{font-family:var(--serif);font-weight:360;font-size:clamp(17px,4.4vw,22px);letter-spacing:-.02em}
+  .drawer .grp-menu .gm-loc{display:none}
+  .nav-spacer{height:60px}
+  #nav a,.drawer a{text-decoration:none}
+  #nav .nav-links>a,#nav .logo{color:inherit}
+  :root{--pure-black:#000;--white:#fff;--gray-light:#8d8d86;--line-dark:rgba(255,255,255,.13);--line-light:rgba(0,0,0,.13)}
+  #nav .logo,.drawer .logo{font-family:var(--display);font-weight:700}
+  /* menu: switch to the drawer before links can overflow (tablets, small laptops) */
+  @media(max-width:900px){.nav-links{display:none!important}.burger{display:block!important}}
+  @media(max-width:680px){.nav-in{padding-left:1.3rem;padding-right:1.3rem}}
 </style>
 </head>
 <body>
-<header class="lg-nav">
-  <a href="/" class="logo"><span class="sun" aria-hidden="true"></span>THE YELLOWVERSE</a>
-  <nav class="lg-navlinks" aria-label="Primary">
-    <a href="/services">Services</a>
-    <a href="/work">Work</a>
-    <a href="/creative-agency-mumbai">Mumbai</a>
-    <a href="/creative-agency-oman">Oman</a>
-    <a href="/work#contact">Contact</a>
-  </nav>
-</header>
+<nav id="nav" class="solid">
+  <div class="nav-in">
+    <a href="/" class="logo">
+      <span class="sun" aria-hidden="true"></span>
+      <span class="lg-text"><span>THE</span><span>YELLOWVERSE</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/services">Services</a>
+      <a href="/work">Work</a>
+      <div class="grp">
+        <span class="grp-label">The Group <span class="caret">&#9660;</span></span>
+        <div class="grp-menu">
+          <a href="/yellowproductions"><div class="gm-name">Yellow Productions</div><div class="gm-loc">Mumbai, India</div></a>
+          <a href="/perkyowl"><div class="gm-name">Perky Owl Designs</div><div class="gm-loc">Delhi, India</div></a>
+          <a href="/yellowdesigns"><div class="gm-name">Yellow Designs &amp; Services</div><div class="gm-loc">Muscat, Oman</div></a>
+        </div>
+      </div>
+      <a href="/writing">Writing</a>
+      <a href="/#contact">Contact us</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">Menu</button>
+  </div>
+</nav>
+
+<!-- ===== MOBILE DRAWER ===== -->
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Site menu">
+  <div class="drawer-top">
+    <a href="/" class="logo" style="color:#fff">
+      <span class="sun" aria-hidden="true"></span>
+      <span class="lg-text"><span>THE</span><span>YELLOWVERSE</span></span>
+    </a>
+    <button class="drawer-close" id="drawer-close" aria-label="Close menu">Close &#10005;</button>
+  </div>
+  <div class="drawer-links" role="navigation" aria-label="Site menu">
+    <a href="/">Home</a>
+      <a href="/services">Services</a>
+      <a href="/work">Work</a>
+      <div class="grp">
+        <span class="grp-label">The Group <span class="caret">&#9660;</span></span>
+        <div class="grp-menu">
+          <a href="/yellowproductions"><div class="gm-name">Yellow Productions</div><div class="gm-loc">Mumbai, India</div></a>
+          <a href="/perkyowl"><div class="gm-name">Perky Owl Designs</div><div class="gm-loc">Delhi, India</div></a>
+          <a href="/yellowdesigns"><div class="gm-name">Yellow Designs &amp; Services</div><div class="gm-loc">Muscat, Oman</div></a>
+        </div>
+      </div>
+      <a href="/writing">Writing</a>
+      <a href="/#contact">Contact us</a>
+  </div>
+  <div class="drawer-foot">Mumbai &mdash; Delhi &mdash; Muscat</div>
+</div>
+<div class="nav-spacer" aria-hidden="true"></div>
 
 <section class="lg-hero">
   <p class="lg-kicker">Manifesto</p>
@@ -91,7 +191,7 @@
   <h2>So we built the opposite</h2>
   <p>The Yellowverse is a creative group where <strong>strategy, design, production and execution live inside one system</strong> — not scattered across seven vendors who have never met. The same team that frames the idea is accountable for how it lands on the ground.</p>
   <p>It started as one design studio. It grew — on the strength of the work alone — into a multi-disciplinary group spanning India and the GCC: <strong>Perky Owl Designs</strong> for pure design, <strong>Yellow Productions</strong> for end-to-end production and events, and <strong>Yellow Designs &amp; Services</strong> as an independent Omani studio with global capability.</p>
-  <p>No business-development team. No aggressive pitching. For over a decade, top conglomerates have come to us on word of mouth alone — because the craft spoke for itself.</p>
+  <p>For over a decade, top conglomerates came to us on word of mouth alone — because the craft spoke for itself. Now we're growing the team to take that work to more brands.</p>
 </div>
 
 <div class="divider"></div>
@@ -144,5 +244,15 @@
     <span>Mumbai &middot; Delhi &middot; Muscat 🪷</span>
   </div>
 </footer>
+<script>
+  (function(){
+    const d=document.getElementById('drawer'),b=document.getElementById('burger'),c=document.getElementById('drawer-close');
+    const open=()=>{d.classList.add('open');document.body.classList.add('nav-locked');b.setAttribute('aria-expanded','true');};
+    const close=()=>{d.classList.remove('open');document.body.classList.remove('nav-locked');b.setAttribute('aria-expanded','false');};
+    b.addEventListener('click',open);c.addEventListener('click',close);
+    d.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+  })();
+</script>
 </body>
 </html>

@@ -4,22 +4,22 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>ICICI Prudential — The Mr. 360 Campaign with Suryakumar Yadav | Case Study — The Yellowverse</title>
-<meta name="description" content="How Yellow built ICICI Prudential's launch creative across a full range of products — anchored on Suryakumar Yadav, 'Mr. 360' — and turned a 25-minute shoot into 80 campaign-ready shots." />
+<meta name="description" content="How The Yellowverse built ICICI Prudential's launch creative across a full range of products — anchored on Suryakumar Yadav, 'Mr. 360' — and turned a 25-minute shoot into 80 campaign-ready shots." />
 <meta name="keywords" content="ICICI Prudential campaign, Suryakumar Yadav, Mr. 360, iProtect Smart, ICICI Pru Signature, BFSI campaign, Yellow Productions" />
-<meta name="author" content="The Yellowverse — Yellow Productions" />
+<meta name="author" content="The Yellowverse" />
 <link rel="canonical" href="https://theyellowverse.com/icici-prudential" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0a0a0a" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="The Yellowverse" />
 <meta property="og:title" content="ICICI Prudential — The Mr. 360 Campaign with Suryakumar Yadav" />
-<meta property="og:description" content="How Yellow built ICICI Prudential's launch creative across a full range of products — anchored on Suryakumar Yadav, 'Mr. 360' — and turned a 25-minute shoot into 80 campaign-ready shots." />
+<meta property="og:description" content="How The Yellowverse built ICICI Prudential's launch creative across a full range of products — anchored on Suryakumar Yadav, 'Mr. 360' — and turned a 25-minute shoot into 80 campaign-ready shots." />
 <meta property="og:url" content="https://theyellowverse.com/icici-prudential" />
 <meta property="og:image" content="https://theyellowverse.com/images/icici-sky-cover.jpg" />
 <meta property="og:locale" content="en_IN" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="ICICI Prudential — The Mr. 360 Campaign with Suryakumar Yadav" />
-<meta name="twitter:description" content="How Yellow built ICICI Prudential's launch creative across a full range of products — anchored on Suryakumar Yadav, 'Mr. 360' — and turned a 25-minute shoot into 80 campaign-ready shots." />
+<meta name="twitter:description" content="How The Yellowverse built ICICI Prudential's launch creative across a full range of products — anchored on Suryakumar Yadav, 'Mr. 360' — and turned a 25-minute shoot into 80 campaign-ready shots." />
 <meta name="twitter:image" content="https://theyellowverse.com/images/icici-sky-cover.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,11 +29,11 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "ICICI Prudential — The Mr. 360 Campaign with Suryakumar Yadav",
-  "description": "How Yellow built ICICI Prudential's launch creative across a full range of products, anchored on a Suryakumar Yadav 'Mr. 360' shoot that delivered 80 campaign-ready shots from a 25-minute window.",
+  "description": "How The Yellowverse built ICICI Prudential's launch creative across a full range of products, anchored on a Suryakumar Yadav 'Mr. 360' shoot that delivered 80 campaign-ready shots from a 25-minute window.",
   "url": "https://theyellowverse.com/icici-prudential",
   "image": "https://theyellowverse.com/images/icici-sky-cover.jpg",
   "author": {"@type": "Organization", "name": "The Yellowverse", "url": "https://theyellowverse.com"},
-  "publisher": {"@type": "Organization", "name": "Yellow Productions", "url": "https://theyellowverse.com"},
+  "publisher": {"@type": "Organization", "name": "The Yellowverse", "url": "https://theyellowverse.com"},
   "about": "BFSI Branding"
 }
 </script>
@@ -95,7 +95,7 @@
   .drawer .grp{position:static}
   .drawer .grp-label{display:inline-flex;align-items:center;font-family:var(--serif);font-weight:360;font-size:clamp(30px,8vw,46px);letter-spacing:-.03em;color:#fff;text-transform:none;padding:.26rem 0;cursor:default}
   .drawer .grp-label .caret{display:none}
-  .drawer .grp-menu{position:static;opacity:1;visibility:visible;transform:none;background:none;border:none;box-shadow:none;padding:0;min-width:0}
+  .drawer .grp-menu{position:static;opacity:1;visibility:inherit;transform:none;background:none;border:none;box-shadow:none;padding:0;min-width:0}
   .drawer .grp-menu::before{display:none}
   .drawer .grp-menu a{padding:.18rem 0 .18rem 1.2rem;color:var(--gray-light)!important}
   .drawer .grp-menu a:hover{color:var(--yellow)!important}
@@ -186,6 +186,9 @@
     .nav-links{display:none}
     .burger{display:block}
   }
+  /* menu: switch to the drawer before links can overflow (tablets, small laptops) */
+  @media(max-width:900px){.nav-links{display:none!important}.burger{display:block!important}}
+  @media(max-width:680px){.nav-in{padding-left:1.3rem;padding-right:1.3rem}}
 </style>
 </head>
 <body>
@@ -208,12 +211,14 @@
           <a href="/yellowdesigns"><div class="gm-name">Yellow Designs &amp; Services</div><div class="gm-loc">Muscat, Oman</div></a>
         </div>
       </div>
-      <a href="/work#contact">Contact us</a>
+      <a href="/writing">Writing</a>
+      <a href="/#contact">Contact us</a>
     </div>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">Menu</button>
   </div>
 </nav>
 
+<!-- ===== MOBILE DRAWER ===== -->
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Site menu">
   <div class="drawer-top">
     <a href="/" class="logo" style="color:#fff">
@@ -224,9 +229,9 @@
   </div>
   <div class="drawer-links" role="navigation" aria-label="Site menu">
     <a href="/">Home</a>
-    <a href="/services">Services</a>
-    <a href="/work" class="here">Work</a>
-    <div class="grp">
+      <a href="/services">Services</a>
+      <a href="/work" class="here">Work</a>
+      <div class="grp">
         <span class="grp-label">The Group <span class="caret">&#9660;</span></span>
         <div class="grp-menu">
           <a href="/yellowproductions"><div class="gm-name">Yellow Productions</div><div class="gm-loc">Mumbai, India</div></a>
@@ -234,7 +239,8 @@
           <a href="/yellowdesigns"><div class="gm-name">Yellow Designs &amp; Services</div><div class="gm-loc">Muscat, Oman</div></a>
         </div>
       </div>
-    <a href="/work#contact">Contact us</a>
+      <a href="/writing">Writing</a>
+      <a href="/#contact">Contact us</a>
   </div>
   <div class="drawer-foot">Mumbai &mdash; Delhi &mdash; Muscat</div>
 </div>
@@ -261,7 +267,7 @@
     <div class="cs-section reveal">
       <div class="cs-kicker">The Brief</div>
       <h2 class="cs-h2">Launch creative across a full range of products.</h2>
-      <p class="cs-p">ICICI Prudential briefed Yellow to build launch creative and communication across a full range of products — <strong>iProtect Smart, iProtect Return of Premium, ICICI Pru Signature, Guaranteed Income For Tomorrow</strong> and more. Handle each one in isolation and you get a different look for every product, with nothing tying the range together.</p>
+      <p class="cs-p">ICICI Prudential briefed The Yellowverse to build launch creative and communication across a full range of products — <strong>iProtect Smart, iProtect Return of Premium, ICICI Pru Signature, Guaranteed Income For Tomorrow</strong> and more. Handle each one in isolation and you get a different look for every product, with nothing tying the range together.</p>
       <p class="cs-p">A dozen disconnected launches add up to noise. We wanted one face big enough to carry the whole range.</p>
       </div>
 
@@ -269,7 +275,7 @@
       <div class="cs-kicker">The Idea</div>
       <h2 class="cs-h2">One face for the whole range: Mr. 360.</h2>
       <p class="cs-p">We anchored the range on <strong>Suryakumar Yadav — “Mr. 360,”</strong> the batter who can score to every part of the ground. The fit was the idea itself: a 360-degree player for a 360-degree product range, one recognisable face running across every product ICICI Prudential needed to launch.</p>
-      <p class="cs-p">Within that, the <strong>“Mission Insure India”</strong> thought gave the work a shared ambition — insurance for every Indian who needs it — so the products read as part of one bigger story, not a stack of standalone ads. Yellow carried it from the key visual through to every communication piece.</p>
+      <p class="cs-p">Within that, the <strong>“Mission Insure India”</strong> thought gave the work a shared ambition — insurance for every Indian who needs it — so the products read as part of one bigger story, not a stack of standalone ads. The Yellowverse carried it from the key visual through to every communication piece.</p>
       </div>
 
     <div class="cs-section reveal">

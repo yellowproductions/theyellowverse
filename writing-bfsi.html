@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Why Most BFSI Brand Work Fails the Moment It Leaves the Deck — The Yellowverse</title>
-<meta name="description" content="Financial brands in India spend crores looking trustworthy and end up looking identical. An essay from Yellow Productions on the strategic question BFSI marketing teams never ask." />
+<meta name="description" content="Financial brands in India spend crores looking trustworthy and end up looking identical. An essay from The Yellowverse on the strategic question BFSI marketing teams never ask." />
 <meta name="keywords" content="BFSI branding, insurance brand strategy India, financial services marketing, bank branding, Kotak Life, brand differentiation" />
-<meta name="author" content="The Yellowverse — Yellow Productions" />
+<meta name="author" content="The Yellowverse" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0a0a0a" />
 <link rel="canonical" href="https://theyellowverse.com/writing-bfsi" />
@@ -14,22 +14,22 @@
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="The Yellowverse" />
 <meta property="og:title" content="Why Most BFSI Brand Work Fails the Moment It Leaves the Deck — The Yellowverse" />
-<meta property="og:description" content="Financial brands in India spend crores looking trustworthy and end up looking identical. An essay from Yellow Productions on the strategic question BFSI marketing teams never ask." />
+<meta property="og:description" content="Financial brands in India spend crores looking trustworthy and end up looking identical. An essay from The Yellowverse on the strategic question BFSI marketing teams never ask." />
 <meta property="og:url" content="https://theyellowverse.com/writing-bfsi" />
 <meta property="og:image" content="https://theyellowverse.com/og-image.jpg" />
 <meta property="og:locale" content="en_IN" />
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Why Most BFSI Brand Work Fails the Moment It Leaves the Deck — The Yellowverse" />
-<meta name="twitter:description" content="Financial brands in India spend crores looking trustworthy and end up looking identical. An essay from Yellow Productions on the strategic question BFSI marketing teams never ask." />
+<meta name="twitter:description" content="Financial brands in India spend crores looking trustworthy and end up looking identical. An essay from The Yellowverse on the strategic question BFSI marketing teams never ask." />
 <meta name="twitter:image" content="https://theyellowverse.com/og-image.jpg" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": "https://theyellowverse.com/#organization",
-  "name": "Yellow Productions",
-  "alternateName": ["The Yellowverse", "Theyellowverse"],
+  "name": "The Yellowverse",
+  "alternateName": ["Theyellowverse"],
   "url": "https://theyellowverse.com",
   "description": "A full-stack creative group specialising in brand design, campaigns, production and events across India and the Middle East since 2015.",
   "foundingDate": "2015",
@@ -52,12 +52,12 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "Why most BFSI brand work fails the moment it leaves the deck",
-  "description": "Financial brands in India spend crores looking trustworthy and end up looking identical. An essay from Yellow Productions on the strategic question BFSI marketing teams never ask.",
+  "description": "Financial brands in India spend crores looking trustworthy and end up looking identical. An essay from The Yellowverse on the strategic question BFSI marketing teams never ask.",
   "url": "https://theyellowverse.com/writing-bfsi",
   "about": "BFSI Branding",
   "inLanguage": "en",
   "author": {"@type": "Organization", "name": "The Yellowverse", "url": "https://theyellowverse.com"},
-  "publisher": {"@type": "Organization", "name": "Yellow Productions", "url": "https://theyellowverse.com"},
+  "publisher": {"@type": "Organization", "name": "The Yellowverse", "url": "https://theyellowverse.com"},
   "mainEntityOfPage": {"@type": "WebPage", "@id": "https://theyellowverse.com/writing-bfsi"}
 }
 </script>
@@ -130,7 +130,7 @@
   .drawer .grp{position:static}
   .drawer .grp-label{display:inline-flex;align-items:center;font-family:var(--serif);font-weight:360;font-size:clamp(30px,8vw,46px);letter-spacing:-.03em;color:#fff;text-transform:none;padding:.26rem 0;cursor:default}
   .drawer .grp-label .caret{display:none}
-  .drawer .grp-menu{position:static;opacity:1;visibility:visible;transform:none;background:none;border:none;box-shadow:none;padding:0;min-width:0}
+  .drawer .grp-menu{position:static;opacity:1;visibility:inherit;transform:none;background:none;border:none;box-shadow:none;padding:0;min-width:0}
   .drawer .grp-menu::before{display:none}
   .drawer .grp-menu a{padding:.18rem 0 .18rem 1.2rem;color:var(--gray-light)!important}
   .drawer .grp-menu a:hover{color:var(--yellow)!important}
@@ -226,6 +226,9 @@
     .next-card{flex-direction:column;align-items:flex-start;gap:1.2rem}
     .art-body > .wrap > p:first-of-type::first-letter{font-size:3.8em}
   }
+  /* menu: switch to the drawer before links can overflow (tablets, small laptops) */
+  @media(max-width:900px){.nav-links{display:none!important}.burger{display:block!important}}
+  @media(max-width:680px){.nav-in{padding-left:1.3rem;padding-right:1.3rem}}
 </style>
 </head>
 <body>
@@ -250,6 +253,7 @@
           <a href="/yellowdesigns"><div class="gm-name">Yellow Designs &amp; Services</div><div class="gm-loc">Muscat, Oman</div></a>
         </div>
       </div>
+      <a href="/writing" class="here">Writing</a>
       <a href="#contact">Contact us</a>
     </div>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">Menu</button>
@@ -267,9 +271,9 @@
   </div>
   <div class="drawer-links" role="navigation" aria-label="Site menu">
     <a href="/">Home</a>
-    <a href="/services">Services</a>
-    <a href="/work">Work</a>
-    <div class="grp">
+      <a href="/services">Services</a>
+      <a href="/work">Work</a>
+      <div class="grp">
         <span class="grp-label">The Group <span class="caret">&#9660;</span></span>
         <div class="grp-menu">
           <a href="/yellowproductions"><div class="gm-name">Yellow Productions</div><div class="gm-loc">Mumbai, India</div></a>
@@ -277,7 +281,8 @@
           <a href="/yellowdesigns"><div class="gm-name">Yellow Designs &amp; Services</div><div class="gm-loc">Muscat, Oman</div></a>
         </div>
       </div>
-    <a href="#contact">Contact us</a>
+      <a href="/writing" class="here">Writing</a>
+      <a href="#contact">Contact us</a>
   </div>
   <div class="drawer-foot">Mumbai &mdash; Delhi &mdash; Muscat</div>
 </div>
@@ -323,7 +328,7 @@
 
     <h2><span class="hn">03 — The Shift</span>What changes when you ask it</h2>
 
-    <p>When we worked on Kotak Life, the click-through lift — about 13% in the first month — did not come from a better-looking asset. It came from reframing the brief before a single visual was designed. The strategic question got rewritten first. The creative was just the honest expression of a sharper answer.</p>
+    <p>When we rebuilt Kotak Life's mailers, click-through rose about 13% in the first month. That lift did not come from a better-looking template. It came from reframing the brief before a single visual was designed. The strategic question got rewritten first. The creative was just the honest expression of a sharper answer.</p>
 
     <p>That's the part most processes skip. They treat the brief as fixed and pour all the talent into execution. But a beautifully executed answer to a mediocre question is still a mediocre outcome. It just costs more.</p>
 

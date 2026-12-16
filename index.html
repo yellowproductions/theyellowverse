@@ -6,7 +6,7 @@
 <title>The Yellowverse — Creative &amp; Branding Agency in Mumbai &amp; Muscat | India &amp; the GCC</title>
 <meta name="description" content="The Yellowverse is a creative &amp; branding agency in Mumbai and Muscat — one team from strategy to on-ground execution. Branding, campaigns, production, events and experiential across India &amp; the GCC since 2015. Clients include Kotak, ICICI, Jindal, Vedanta and HDFC." />
 <meta name="keywords" content="creative agency India, brand design agency Mumbai, Yellow Productions, The Yellowverse, BFSI branding, Gulf branding agency, campaign agency India, Perky Owl Designs" />
-<meta name="author" content="The Yellowverse — Yellow Productions" />
+<meta name="author" content="The Yellowverse" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0a0a0a" />
 <link rel="canonical" href="https://theyellowverse.com/" />
@@ -28,8 +28,8 @@
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": "https://theyellowverse.com/#organization",
-  "name": "Yellow Productions",
-  "alternateName": ["The Yellowverse", "Theyellowverse"],
+  "name": "The Yellowverse",
+  "alternateName": ["Theyellowverse"],
   "url": "https://theyellowverse.com",
   "description": "Creative and branding agency in Mumbai and Muscat — one team from strategy to on-ground execution, specialising in branding, campaigns, production, events and experiential design across India and the GCC since 2015.",
   "foundingDate": "2015",
@@ -105,6 +105,8 @@
   @keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
   .intro-counter{position:absolute;bottom:1.6rem;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,.4);text-transform:uppercase}
   .intro-counter b{color:var(--yellow);font-weight:500}
+  .intro-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--yellow);transform-origin:0 50%;transform:scaleX(0);z-index:3;animation:introBar 3.6s linear .2s forwards}
+  @keyframes introBar{to{transform:scaleX(1)}}
 
   /* ============ SHELL ============ */
   #home{opacity:0;transition:opacity 1s ease .1s}
@@ -157,7 +159,7 @@
   .drawer .grp{position:static}
   .drawer .grp-label{display:inline-flex;align-items:center;font-family:var(--serif);font-weight:360;font-size:clamp(30px,8vw,46px);letter-spacing:-.03em;color:#fff;text-transform:none;padding:.26rem 0;cursor:default}
   .drawer .grp-label .caret{display:none}
-  .drawer .grp-menu{position:static;opacity:1;visibility:visible;transform:none;background:none;border:none;box-shadow:none;padding:0;min-width:0}
+  .drawer .grp-menu{position:static;opacity:1;visibility:inherit;transform:none;background:none;border:none;box-shadow:none;padding:0;min-width:0}
   .drawer .grp-menu::before{display:none}
   .drawer .grp-menu a{padding:.18rem 0 .18rem 1.2rem;color:var(--gray-light)!important}
   .drawer .grp-menu a:hover{color:var(--yellow)!important}
@@ -213,6 +215,7 @@
   .svc-grid{margin-top:3.5rem;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line-light)}
   .svc-card{padding:2.2rem 1.6rem;border-bottom:1px solid var(--line-light);border-right:1px solid var(--line-light);transition:background .3s ease}
   .svc-card:nth-child(3n){border-right:none}
+  .svc-card.svc-wide{grid-column:1/-1;border-right:none}
   .svc-card:hover{background:#fff}
   .svc-card .num{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--yellow);margin-bottom:1.3rem}
   .svc-card h3{font-weight:800;font-size:clamp(20px,2.1vw,25px);letter-spacing:-.025em;padding-bottom:1rem;border-bottom:1.5px solid var(--ink);margin-bottom:1rem}
@@ -473,6 +476,9 @@
     .notes-grid,.testi-grid{grid-template-columns:1fr}
     .group-grid{grid-template-columns:1fr;gap:1.1rem}
   }
+  /* menu: switch to the drawer before links can overflow (tablets, small laptops) */
+  @media(max-width:900px){.nav-links{display:none!important}.burger{display:block!important}}
+  @media(max-width:680px){.nav-in{padding-left:1.3rem;padding-right:1.3rem}}
 </style>
 </head>
 <body class="locked">
@@ -481,56 +487,73 @@
 <div id="intro">
   <canvas id="introCanvas"></canvas>
   <div class="ic ic-tl">The Yellowverse</div>
-  <div class="ic ic-tr">Vol.01 / Studio</div>
+  <div class="ic ic-tr">Mumbai · Delhi · Muscat</div>
   <div class="ic ic-bl">India &amp; the Middle East</div>
   <div class="ic ic-br">Since 2015</div>
   <div class="intro-mid">
     <div class="intro-label">A creative group</div>
-    <div class="kinetic"><span class="k-slash">/</span><span class="k-word" id="kWord">strategy</span></div>
+    <div class="kinetic"><span class="k-slash">/</span><span class="k-word" id="kWord">campaigns</span></div>
     <div class="intro-sub">Your favourite brands have a secret</div>
   </div>
-  <div class="intro-enter"><span class="dot"></span> Click anywhere to enter</div>
-  <div class="intro-counter"><b id="kIdx">01</b> / 14 disciplines</div>
+  <div class="intro-enter"><span class="dot"></span> Click to skip</div>
+  <div class="intro-counter"><b id="kIdx">01</b> / 07 disciplines</div>
+  <div class="intro-bar"></div>
 </div>
 
 <!-- ================= HOME ================= -->
 <div id="home">
 
   <nav id="nav" class="on-hero">
-    <div class="nav-in">
-      <a href="/" class="logo">
-        <span class="sun" aria-hidden="true"></span>
-        <span class="lg-text"><span>THE</span><span>YELLOWVERSE</span></span>
-      </a>
-      <div class="nav-links">
-        <a href="/" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Home</a>
-        <a href="/services">Services</a>
-        <a href="/work">Work</a>
-        <a href="#companies" onclick="document.getElementById('companies').scrollIntoView({behavior:'smooth'});return false;">The Group</a>
-        <a href="#contact">Contact us</a>
-      </div>
-      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">Menu</button>
-    </div>
-  </nav>
-
-  <!-- ===== MOBILE DRAWER ===== -->
-  <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Site menu">
-    <div class="drawer-top">
-      <a href="/" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="logo" style="color:#fff">
-        <span class="sun" aria-hidden="true"></span>
-        <span class="lg-text"><span>THE</span><span>YELLOWVERSE</span></span>
-      </a>
-      <button class="drawer-close" id="drawer-close" aria-label="Close menu">Close &#10005;</button>
-    </div>
-    <div class="drawer-links" role="navigation" aria-label="Site menu">
-      <a href="/" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="here">Home</a>
+  <div class="nav-in">
+    <a href="/" class="logo">
+      <span class="sun" aria-hidden="true"></span>
+      <span class="lg-text"><span>THE</span><span>YELLOWVERSE</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/" class="here">Home</a>
       <a href="/services">Services</a>
       <a href="/work">Work</a>
-      <a href="#companies" onclick="document.getElementById('companies').scrollIntoView({behavior:'smooth'});return false;">The Group</a>
+      <div class="grp">
+        <span class="grp-label">The Group <span class="caret">&#9660;</span></span>
+        <div class="grp-menu">
+          <a href="/yellowproductions"><div class="gm-name">Yellow Productions</div><div class="gm-loc">Mumbai, India</div></a>
+          <a href="/perkyowl"><div class="gm-name">Perky Owl Designs</div><div class="gm-loc">Delhi, India</div></a>
+          <a href="/yellowdesigns"><div class="gm-name">Yellow Designs &amp; Services</div><div class="gm-loc">Muscat, Oman</div></a>
+        </div>
+      </div>
+      <a href="/writing">Writing</a>
       <a href="#contact">Contact us</a>
     </div>
-    <div class="drawer-foot">Mumbai &mdash; Delhi &mdash; Muscat</div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">Menu</button>
   </div>
+</nav>
+
+<!-- ===== MOBILE DRAWER ===== -->
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Site menu">
+  <div class="drawer-top">
+    <a href="/" class="logo" style="color:#fff">
+      <span class="sun" aria-hidden="true"></span>
+      <span class="lg-text"><span>THE</span><span>YELLOWVERSE</span></span>
+    </a>
+    <button class="drawer-close" id="drawer-close" aria-label="Close menu">Close &#10005;</button>
+  </div>
+  <div class="drawer-links" role="navigation" aria-label="Site menu">
+    <a href="/" class="here">Home</a>
+      <a href="/services">Services</a>
+      <a href="/work">Work</a>
+      <div class="grp">
+        <span class="grp-label">The Group <span class="caret">&#9660;</span></span>
+        <div class="grp-menu">
+          <a href="/yellowproductions"><div class="gm-name">Yellow Productions</div><div class="gm-loc">Mumbai, India</div></a>
+          <a href="/perkyowl"><div class="gm-name">Perky Owl Designs</div><div class="gm-loc">Delhi, India</div></a>
+          <a href="/yellowdesigns"><div class="gm-name">Yellow Designs &amp; Services</div><div class="gm-loc">Muscat, Oman</div></a>
+        </div>
+      </div>
+      <a href="/writing">Writing</a>
+      <a href="#contact">Contact us</a>
+  </div>
+  <div class="drawer-foot">Mumbai &mdash; Delhi &mdash; Muscat</div>
+</div>
 
   <!-- ===== HERO ===== -->
   <header class="hero" id="top">
@@ -564,7 +587,7 @@
       <p class="about-since reveal">Building brands across financial services, industrial, real estate, retail, and sports &amp; events — since 2015.</p>
       <div class="trust-stats reveal">
         <div class="ts"><b>11+</b><span>Years building brands</span></div>
-        <div class="ts"><b>55+</b><span>Brands delivered for</span></div>
+        <div class="ts"><b>100+</b><span>Brands delivered for</span></div>
         <div class="ts"><b>3</b><span>Specialist studios</span></div>
         <div class="ts"><b>100K+</b><span>Creatives delivered</span></div>
       </div>
@@ -594,15 +617,15 @@
           <h3>Campaigns &amp; Social</h3>
           <p>A campaign is only as good as the idea at its centre. We start there, then carry it across websites, social, digital ads, and moment marketing.</p>
         </a>
-        <a class="svc-card reveal" href="/services#svc-ai">
+        <a class="svc-card reveal" href="/services#svc-image-banks">
           <div class="num">02</div>
+          <h3>Image Banks &amp; Shoots</h3>
+          <p>Brand-owned visual libraries for every format. Shot for ICICI Prudential with Suryakumar Yadav, Kotak Life with Rajkummar Rao, and more.</p>
+        </a>
+        <a class="svc-card reveal" href="/services#svc-ai">
+          <div class="num">03</div>
           <h3>AI Videos &amp; Creatives</h3>
           <p>Product visuals, social reels, animated explainers. AI handles the scale. Our team handles the brief, the brand, and the judgment call.</p>
-        </a>
-        <a class="svc-card reveal" href="/services#svc-image-banks">
-          <div class="num">03</div>
-          <h3>Image Banks &amp; Shoots</h3>
-          <p>Brand-owned visual libraries for every format. Delivered it for ICICI Prudential with Suryakumar Yadav, Kotak Life with Rajkummar Rao, and more.</p>
         </a>
         <a class="svc-card reveal" href="/services#svc-events">
           <div class="num">04</div>
@@ -612,12 +635,17 @@
         <a class="svc-card reveal" href="/services#svc-stalls">
           <div class="num">05</div>
           <h3>Stalls &amp; Fabrication</h3>
-          <p>Built for the 30 seconds you have to stop a passing visitor. Delivered it for Jindal Steel Oman, Vedanta, American Eagle, and more.</p>
+          <p>Built for the 30 seconds you have to stop a passing visitor. Built for Jindal Steel Oman, Vedanta, American Eagle, and more.</p>
         </a>
         <a class="svc-card reveal" href="/services#svc-packaging">
           <div class="num">06</div>
           <h3>Packaging Design</h3>
-          <p>Packaging that stops people mid-aisle. One brand quadrupled sales from a redesign alone. No product changes — just the box.</p>
+          <p>Packaging that stops people mid-aisle. One client's sales quadrupled from a redesign alone. No product changes — just the box.</p>
+        </a>
+        <a class="svc-card svc-wide reveal" href="/services#svc-web">
+          <div class="num">07</div>
+          <h3>Website Design &amp; Development</h3>
+          <p>The salesperson who's always in the office. Sites that turn 'let me have a look' into 'let's talk' — design, copy and build as one brief.</p>
         </a>
       </div>
       <div class="works-cta reveal"><a href="/services" class="pill">Explore all services &#8594;</a></div>
@@ -631,7 +659,7 @@
       <div class="works-layout">
         <aside class="works-side reveal reveal-left">
           <div class="ws-title">The Work we've Done</div>
-          <div class="ws-sub">No theory. No guesswork. Just results that speak louder than your last designer ever could.</div>
+          <div class="ws-sub">No theory. No guesswork. Just work that delivered.</div>
           <div class="ws-track" id="wsTrack">
             <div class="ws-item" data-i="0"><span class="sq"></span> American Eagle</div>
             <div class="ws-item" data-i="1"><span class="sq"></span> Zinc City Marathon</div>
@@ -641,7 +669,7 @@
         </aside>
         <div class="works-cards">
           <a class="work-card reveal" href="/work" data-i="0">
-            <img src="images/american-eagle-cover.jpg" alt="American Eagle retail campaign by Yellow Productions" loading="lazy" width="1600" height="1199" />
+            <img src="images/american-eagle-cover.jpg" alt="American Eagle retail campaign by The Yellowverse" loading="lazy" width="1600" height="1199" />
             <div class="wc-meta">
               <div><div class="wc-name">American Eagle</div><div class="wc-tag">Retail Experience · 2025</div></div>
               <div class="wc-go">&#8599;</div>
@@ -655,14 +683,14 @@
             </div>
           </a>
           <a class="work-card reveal" href="/work" data-i="2">
-            <img src="images/vedanta-cover.jpg" alt="Vedanta and Hindustan Zinc communication by Yellow Productions" loading="lazy" width="1600" height="1199" />
+            <img src="images/vedanta-cover.jpg" alt="Vedanta and Hindustan Zinc communication by The Yellowverse" loading="lazy" width="1600" height="1199" />
             <div class="wc-meta">
               <div><div class="wc-name">Vedanta Aluminium</div><div class="wc-tag">Stakeholder Communication · 2024</div></div>
               <div class="wc-go">&#8599;</div>
             </div>
           </a>
           <a class="work-card reveal" href="/kotak-rcb" data-i="3">
-            <img src="images/kotak-rcb-cover.jpg" alt="RCB x Kotak Life campaign by Yellow Productions" loading="lazy" width="1600" height="1222" />
+            <img src="images/kotak-rcb-cover.jpg" alt="RCB x Kotak Life campaign by The Yellowverse" loading="lazy" width="1600" height="1222" />
             <div class="wc-meta">
               <div><div class="wc-name">RCB x Kotak Life</div><div class="wc-tag">IPL Campaign · 2024</div></div>
               <div class="wc-go">&#8599;</div>
@@ -709,7 +737,7 @@
           <p>Most agencies separate strategy, design, production and execution. I built The Yellowverse because I was tired of watching ideas fall apart between departments.</p>
           <p>An engineer with an MBA in marketing, I started my journey across IT, sales and branding before building my own ecosystem of creative companies spanning India and the Middle East.</p>
           <p>What started as one design studio evolved into a multi-disciplinary creative group — brands, films, events, campaigns, retail experiences, digital communication, stadium branding, exhibitions, large-scale production, and now sports leagues — all built under one vision.</p>
-          <p class="fc-trust">No business-development teams. No aggressive pitching. Just years of work travelling through word of mouth.</p>
+          <p class="fc-trust">For over a decade, the work travelled on word of mouth alone. Now we're building the team to take it further.</p>
           <p>Today, The Yellowverse works across industries and geographies with one belief at its core: <span class="fc-belief">good ideas deserve good execution — and execution deserves obsession.</span></p>
         </div>
       </div>
@@ -778,7 +806,7 @@
       <p class="why-lead reveal">No hand-offs, no diluted briefs, no excuses. One team that thinks and makes — fast, sharp, and built entirely around the work.</p>
       <div class="why-grid">
         <div class="why-card reveal"><div class="wn">01</div><h3>Strategy + production, one roof</h3><p>The strategist and the makers sit in the same room. Same brief, same team, first idea to final delivery — nothing lost in the hand-off.</p></div>
-        <div class="why-card reveal"><div class="wn">02</div><h3>Built for speed</h3><p>Available around the clock, every day. When the brief is clear we move fast — flexibility is the default, not a favour.</p></div>
+        <div class="why-card reveal"><div class="wn">02</div><h3>Built for speed</h3><p>Reachable when it matters. When the brief is clear we move fast — flexibility is the default, not a favour.</p></div>
         <div class="why-card reveal"><div class="wn">03</div><h3>Cross-industry range</h3><p>BFSI, lifestyle, industrial, infrastructure, sports — ideas that work in one category, borrowed and sharpened for the next.</p></div>
         <div class="why-card reveal"><div class="wn">04</div><h3>India + the Gulf, on the ground</h3><p>Mumbai, Delhi and Muscat — including an independent Omani entity. Real presence and on-ground execution, not remote.</p></div>
         <div class="why-card reveal"><div class="wn">05</div><h3>Experiential thinking</h3><p>From campaigns to stalls to stadiums — brands people don't just see, but step into and remember.</p></div>
@@ -863,7 +891,7 @@
         <div class="note reveal">
           <div class="nn">04.</div>
           <h3>Pick your clients. Or your work picks you.</h3>
-          <p>The brands that produce the best agency work share three things: clear commercial pressure, internal alignment on what they're trying to build, and the willingness to be told they're wrong. We turn down briefs that miss any of these — because the alternative is great strategy and creative buried under bad client process.</p>
+          <p>The brands that produce the best agency work share three things: clear commercial pressure, internal alignment on what they're trying to build, and an openness to hearing what isn't working. We look for these from the first conversation — because they're what turn great strategy into great work.</p>
         </div>
       </div>
       <a href="/writing" class="notes-link reveal">Read all field notes &#8594;</a>
@@ -914,22 +942,22 @@
           <div class="testi-card reveal">
             <div class="tc-top"><span class="tc-num">001</span><span class="tc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
             <div class="tc-name">Radhika Arora, Vedanta Group</div>
-            <p>What Yellow did for Vedanta wasn't just design — it was strategic translation. They turned dense ESG content into communication that boards quote and engineers feel proud of. Our sustainability reports stopped being filed and started being shared. Rare to find a partner who treats stakeholder communication as a brand opportunity, not a compliance exercise.</p>
+            <p>What The Yellowverse did for Vedanta wasn't just design — it was strategic translation. They turned dense ESG content into communication that boards quote and engineers feel proud of. Our sustainability reports stopped being filed and started being shared. Rare to find a partner who treats stakeholder communication as a brand opportunity, not a compliance exercise.</p>
           </div>
           <div class="testi-card reveal">
             <div class="tc-top"><span class="tc-num">002</span><span class="tc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
             <div class="tc-name">Sonal Choudhary, Hindustan Zinc</div>
-            <p>We've run the Zinc City Marathon for years, but Yellow changed how it shows up. They didn't pitch us another corporate sponsorship campaign — they made the marathon feel like a destination. The creatives landed, runners actually wore the merch beyond race day, and the brand earned attention instead of buying it. That's a meaningful difference for a CSR-led property.</p>
+            <p>We've run the Zinc City Marathon for years, but The Yellowverse changed how it shows up. They didn't pitch us another corporate sponsorship campaign — they made the marathon feel like a destination. The creatives landed, runners actually wore the merch beyond race day, and the brand earned attention instead of buying it. That's a meaningful difference for a CSR-led property.</p>
           </div>
           <div class="testi-card reveal">
             <div class="tc-top"><span class="tc-num">003</span><span class="tc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
             <div class="tc-name">Abhimanyu Sharma, Jindal Steel</div>
-            <p>Most agencies would have given us a tournament with a logo on it. Yellow gave us a carnival that happened to be a football tournament. The branding, the on-ground experience, the merchandise — everything carried the same conviction. It's one of the few corporate events where employees genuinely look forward to the next edition.</p>
+            <p>Most agencies would have given us a tournament with a logo on it. The Yellowverse gave us a carnival that happened to be a football tournament. The branding, the on-ground experience, the merchandise — everything carried the same conviction. It's one of the few corporate events where employees genuinely look forward to the next edition.</p>
           </div>
           <div class="testi-card reveal">
             <div class="tc-top"><span class="tc-num">004</span><span class="tc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
             <div class="tc-name">Ashish, Kotak Life</div>
-            <p>The challenge with insurance in IPL season is real — cricket fans tune out anything that feels like a brand message. Yellow's reframe — Champions of Protection, built on the shared idea of unpredictability — gave us a way in. The follow-up work on our communication templates lifted CTR by 13% in the first month. They think like strategists, not like vendors.</p>
+            <p>The challenge with insurance in IPL season is real — cricket fans tune out anything that feels like a brand message. The Yellowverse's reframe — Champions of Protection, built on the shared idea of unpredictability — gave us a way in. When they rebuilt our mailers, click-through went up 13% in the first month. They think like strategists, not like vendors.</p>
           </div>
         </div>
       </div>
@@ -1022,7 +1050,7 @@
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawerEl.classList.contains('open'))closeDrawer();});
 
   /* ===== KINETIC INTRO ===== */
-  const WORDS = ['strategy','branding','design','campaigns','identity','packaging','events','fabrication','film','photography','social','websites','content','production'];
+  const WORDS = ['campaigns','image banks','ai video','events','fabrication','packaging','websites'];
   const CHARS = '!<>-_\\/[]{}—=+*^?#abcdefghijklmnopqrstuvwxyz';
   const wordEl = document.getElementById('kWord');
   const idxEl  = document.getElementById('kIdx');
@@ -1054,11 +1082,14 @@
     if(busy) return; busy=true;
     i=(i+1)%WORDS.length;
     idxEl.textContent = String(i+1).padStart(2,'0');
-    await scrambleTo(WORDS[i],700);
+    await scrambleTo(WORDS[i],320);
     busy=false;
-    scheduled=setTimeout(showNext,1700);
+    /* after the last discipline, open the site automatically */
+    scheduled = (i===WORDS.length-1) ? setTimeout(enter,600) : setTimeout(showNext,110);
   }
-  scheduled=setTimeout(showNext,1400);
+  /* returning visitors (same session) skip straight in */
+  if(sessionStorage.getItem('yvIntroSeen')) setTimeout(()=>enter(),0);
+  else { scheduled=setTimeout(showNext,450); setTimeout(()=>enter(),6000); /* safety net */ }
 
   /* Background 3D tube effect — loaded lazily and NON-blocking (no top-level
      await, which breaks module parsing on Safari < 15 / older iPhones). If the
@@ -1075,6 +1106,7 @@
   let entered=false;
   function enter(){
     if(entered) return; entered=true;
+    try{sessionStorage.setItem('yvIntroSeen','1');}catch(e){}
     if(scheduled) clearTimeout(scheduled);
     intro.classList.add('gone');
     document.body.classList.remove('locked');
@@ -1085,6 +1117,7 @@
     setTimeout(()=>intro.remove(),1000);
   }
   intro.addEventListener('click', enter);
+  ['wheel','touchmove','keydown'].forEach(ev=>window.addEventListener(ev, enter, {once:true, passive:true}));
 
   /* If page loaded with a hash (e.g. #companies from another page),
      skip the intro and jump straight to that section. */

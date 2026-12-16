@@ -6,7 +6,7 @@
 <title>Kotak Life × RCB — Owned IP, Not a Rented Logo Slot | Case Study — The Yellowverse</title>
 <meta name="description" content="How The Yellowverse turned an IPL sponsorship into owned brand IP for Kotak Life — a dedicated Kotak × RCB identity built on the unpredictability of cricket and life." />
 <meta name="keywords" content="Kotak Life RCB, IPL sponsorship branding, sports marketing India, Yellow Productions case study" />
-<meta name="author" content="The Yellowverse — Yellow Productions" />
+<meta name="author" content="The Yellowverse" />
 <link rel="canonical" href="https://theyellowverse.com/kotak-rcb" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0a0a0a" />
@@ -33,7 +33,7 @@
   "url": "https://theyellowverse.com/kotak-rcb",
   "image": "https://theyellowverse.com/images/projects/infinity-01.jpg",
   "author": {"@type": "Organization", "name": "The Yellowverse", "url": "https://theyellowverse.com"},
-  "publisher": {"@type": "Organization", "name": "Yellow Productions", "url": "https://theyellowverse.com"},
+  "publisher": {"@type": "Organization", "name": "The Yellowverse", "url": "https://theyellowverse.com"},
   "about": "BFSI Branding"
 }
 </script>
@@ -95,7 +95,7 @@
   .drawer .grp{position:static}
   .drawer .grp-label{display:inline-flex;align-items:center;font-family:var(--serif);font-weight:360;font-size:clamp(30px,8vw,46px);letter-spacing:-.03em;color:#fff;text-transform:none;padding:.26rem 0;cursor:default}
   .drawer .grp-label .caret{display:none}
-  .drawer .grp-menu{position:static;opacity:1;visibility:visible;transform:none;background:none;border:none;box-shadow:none;padding:0;min-width:0}
+  .drawer .grp-menu{position:static;opacity:1;visibility:inherit;transform:none;background:none;border:none;box-shadow:none;padding:0;min-width:0}
   .drawer .grp-menu::before{display:none}
   .drawer .grp-menu a{padding:.18rem 0 .18rem 1.2rem;color:var(--gray-light)!important}
   .drawer .grp-menu a:hover{color:var(--yellow)!important}
@@ -186,6 +186,9 @@
     .nav-links{display:none}
     .burger{display:block}
   }
+  /* menu: switch to the drawer before links can overflow (tablets, small laptops) */
+  @media(max-width:900px){.nav-links{display:none!important}.burger{display:block!important}}
+  @media(max-width:680px){.nav-in{padding-left:1.3rem;padding-right:1.3rem}}
 </style>
 </head>
 <body>
@@ -208,12 +211,14 @@
           <a href="/yellowdesigns"><div class="gm-name">Yellow Designs &amp; Services</div><div class="gm-loc">Muscat, Oman</div></a>
         </div>
       </div>
-      <a href="/work#contact">Contact us</a>
+      <a href="/writing">Writing</a>
+      <a href="/#contact">Contact us</a>
     </div>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">Menu</button>
   </div>
 </nav>
 
+<!-- ===== MOBILE DRAWER ===== -->
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Site menu">
   <div class="drawer-top">
     <a href="/" class="logo" style="color:#fff">
@@ -224,9 +229,9 @@
   </div>
   <div class="drawer-links" role="navigation" aria-label="Site menu">
     <a href="/">Home</a>
-    <a href="/services">Services</a>
-    <a href="/work" class="here">Work</a>
-    <div class="grp">
+      <a href="/services">Services</a>
+      <a href="/work" class="here">Work</a>
+      <div class="grp">
         <span class="grp-label">The Group <span class="caret">&#9660;</span></span>
         <div class="grp-menu">
           <a href="/yellowproductions"><div class="gm-name">Yellow Productions</div><div class="gm-loc">Mumbai, India</div></a>
@@ -234,7 +239,8 @@
           <a href="/yellowdesigns"><div class="gm-name">Yellow Designs &amp; Services</div><div class="gm-loc">Muscat, Oman</div></a>
         </div>
       </div>
-    <a href="/work#contact">Contact us</a>
+      <a href="/writing">Writing</a>
+      <a href="/#contact">Contact us</a>
   </div>
   <div class="drawer-foot">Mumbai &mdash; Delhi &mdash; Muscat</div>
 </div>
@@ -268,7 +274,7 @@
     <div class="cs-section reveal">
       <div class="cs-kicker">The Idea</div>
       <h2 class="cs-h2">Cricket and life run on the same thing — the unexpected.</h2>
-      <p class="cs-p">We started with a single question: what do cricket and life insurance actually share? The answer is <strong>unpredictability</strong>. The over you didn’t see coming. The season-ending injury. The trophy decided on the last ball. Cricket fans live with uncertainty for nine months a year — they understand it better than anyone.</p>
+      <p class="cs-p">We started with a single question: what do cricket and life insurance actually share? The answer is <strong>unpredictability</strong>. The over you didn’t see coming. The season-ending injury. The trophy decided on the last ball. Cricket fans live with uncertainty for two months every IPL season — they understand it better than anyone.</p>
       <p class="cs-p">So we fused Kotak Life’s infinity asset with RCB’s identity into a dedicated <strong>Kotak × RCB logo</strong> — one mark, built on the shared logic of cricket’s loop and life’s long game. The sharpest possible bridge to why insurance exists at all.</p>
       </div>
 

@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Work — The Yellowverse | Case Studies for Kotak Life, Jindal Steel, ICICI Prudential</title>
-<meta name="description" content="Six case studies and a folio of projects from Yellow Productions — the Kotak Life Infinity asset, Kotak x RCB, the Jindal Steel Oman rebrand, the Jindal Football Festival, ICICI Prudential's Mr. 360 campaign with Suryakumar Yadav and the Kotak Life office." />
+<meta name="description" content="Six case studies and a folio of projects from The Yellowverse — the Kotak Life Infinity asset, Kotak x RCB, the Jindal Steel Oman rebrand, the Jindal Football Festival, ICICI Prudential's Mr. 360 campaign with Suryakumar Yadav and the Kotak Life office." />
 <meta name="keywords" content="brand case studies India, Kotak Life branding, Jindal Steel Oman rebrand, ICICI Prudential campaign, RCB sponsorship, Vedanta branding, HDFC Bank, creative portfolio" />
-<meta name="author" content="The Yellowverse — Yellow Productions" />
+<meta name="author" content="The Yellowverse" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0a0a0a" />
 <link rel="canonical" href="https://theyellowverse.com/work" />
@@ -14,22 +14,22 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="The Yellowverse" />
 <meta property="og:title" content="Work — The Yellowverse | Case Studies for Kotak Life, Jindal Steel, ICICI Prudential" />
-<meta property="og:description" content="Six case studies and a folio of projects from Yellow Productions — the Kotak Life Infinity asset, Kotak x RCB, the Jindal Steel Oman rebrand, the Jindal Football Festival, ICICI Prudential's Mr. 360 campaign with Suryakumar Yadav and the Kotak Life office." />
+<meta property="og:description" content="Six case studies and a folio of projects from The Yellowverse — the Kotak Life Infinity asset, Kotak x RCB, the Jindal Steel Oman rebrand, the Jindal Football Festival, ICICI Prudential's Mr. 360 campaign with Suryakumar Yadav and the Kotak Life office." />
 <meta property="og:url" content="https://theyellowverse.com/work" />
 <meta property="og:image" content="https://theyellowverse.com/og-image.jpg" />
 <meta property="og:locale" content="en_IN" />
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Work — The Yellowverse | Case Studies for Kotak Life, Jindal Steel, ICICI Prudential" />
-<meta name="twitter:description" content="Six case studies and a folio of projects from Yellow Productions — the Kotak Life Infinity asset, Kotak x RCB, the Jindal Steel Oman rebrand, the Jindal Football Festival, ICICI Prudential's Mr. 360 campaign with Suryakumar Yadav and the Kotak Life office." />
+<meta name="twitter:description" content="Six case studies and a folio of projects from The Yellowverse — the Kotak Life Infinity asset, Kotak x RCB, the Jindal Steel Oman rebrand, the Jindal Football Festival, ICICI Prudential's Mr. 360 campaign with Suryakumar Yadav and the Kotak Life office." />
 <meta name="twitter:image" content="https://theyellowverse.com/og-image.jpg" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": "https://theyellowverse.com/#organization",
-  "name": "Yellow Productions",
-  "alternateName": ["The Yellowverse", "Theyellowverse"],
+  "name": "The Yellowverse",
+  "alternateName": ["Theyellowverse"],
   "url": "https://theyellowverse.com",
   "description": "A full-stack creative group specialising in brand design, campaigns, production and events across India and the Middle East since 2015.",
   "foundingDate": "2015",
@@ -123,7 +123,7 @@
   .drawer .grp{position:static}
   .drawer .grp-label{display:inline-flex;align-items:center;font-family:var(--serif);font-weight:360;font-size:clamp(30px,8vw,46px);letter-spacing:-.03em;color:#fff;text-transform:none;padding:.26rem 0;cursor:default}
   .drawer .grp-label .caret{display:none}
-  .drawer .grp-menu{position:static;opacity:1;visibility:visible;transform:none;background:none;border:none;box-shadow:none;padding:0;min-width:0}
+  .drawer .grp-menu{position:static;opacity:1;visibility:inherit;transform:none;background:none;border:none;box-shadow:none;padding:0;min-width:0}
   .drawer .grp-menu::before{display:none}
   .drawer .grp-menu a{padding:.18rem 0 .18rem 1.2rem;color:var(--gray-light)!important}
   .drawer .grp-menu a:hover{color:var(--yellow)!important}
@@ -314,6 +314,9 @@
     .pov-foot p{flex:1 1 100%}
     .sec-pad{padding:4.2rem 0}
   }
+  /* menu: switch to the drawer before links can overflow (tablets, small laptops) */
+  @media(max-width:900px){.nav-links{display:none!important}.burger{display:block!important}}
+  @media(max-width:680px){.nav-in{padding-left:1.3rem;padding-right:1.3rem}}
 </style>
 </head>
 <body>
@@ -327,7 +330,7 @@
     <div class="nav-links">
       <a href="/">Home</a>
       <a href="/services">Services</a>
-      <a href="/work" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="here">Work</a>
+      <a href="/work" class="here">Work</a>
       <div class="grp">
         <span class="grp-label">The Group <span class="caret">&#9660;</span></span>
         <div class="grp-menu">
@@ -336,6 +339,7 @@
           <a href="/yellowdesigns"><div class="gm-name">Yellow Designs &amp; Services</div><div class="gm-loc">Muscat, Oman</div></a>
         </div>
       </div>
+      <a href="/writing">Writing</a>
       <a href="#contact">Contact us</a>
     </div>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">Menu</button>
@@ -353,9 +357,9 @@
   </div>
   <div class="drawer-links" role="navigation" aria-label="Site menu">
     <a href="/">Home</a>
-    <a href="/services">Services</a>
-    <a href="/work" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="here">Work</a>
-    <div class="grp">
+      <a href="/services">Services</a>
+      <a href="/work" class="here">Work</a>
+      <div class="grp">
         <span class="grp-label">The Group <span class="caret">&#9660;</span></span>
         <div class="grp-menu">
           <a href="/yellowproductions"><div class="gm-name">Yellow Productions</div><div class="gm-loc">Mumbai, India</div></a>
@@ -363,7 +367,8 @@
           <a href="/yellowdesigns"><div class="gm-name">Yellow Designs &amp; Services</div><div class="gm-loc">Muscat, Oman</div></a>
         </div>
       </div>
-    <a href="#contact">Contact us</a>
+      <a href="/writing">Writing</a>
+      <a href="#contact">Contact us</a>
   </div>
   <div class="drawer-foot">Mumbai &mdash; Delhi &mdash; Muscat</div>
 </div>
@@ -374,8 +379,8 @@
   <div class="wrap">
     <div class="hero-eyebrow">Selected Work</div>
     <h1 class="sec-title-hero">Proof, not a <span class="hl">portfolio</span>.</h1>
-    <p class="hero-lead">Five case studies where the strategy did the heavy lifting — and a folio of work that speaks for itself. Brand, campaign, production and events, across India and the GCC.</p>
-    <div class="hero-count"><b>05</b> &nbsp;case studies &nbsp;/&nbsp; <b>07</b>&nbsp; projects</div>
+    <p class="hero-lead">Six case studies where the strategy did the heavy lifting — and a folio of the work behind them. Brand, campaign, production and events, across India and the GCC.</p>
+    <div class="hero-count"><b>06</b> &nbsp;case studies &nbsp;/&nbsp; <b>08</b>&nbsp; projects</div>
   </div>
 </header>
 
@@ -471,56 +476,56 @@
     <div class="pj-grid">
       <button class="pj-card reveal-scale" data-project="american-eagle">
         <div class="pj-img">
-          <img src="images/american-eagle-cover.jpg" alt="American Eagle retail campaign by Yellow Productions" loading="lazy" />
+          <img src="images/american-eagle-cover.jpg" alt="American Eagle retail campaign by The Yellowverse" loading="lazy" />
           <div class="pj-go">&#8599;</div>
         </div>
         <div class="pj-meta"><div class="pj-name">American Eagle</div><div class="pj-tag">Retail Experience &middot; 2025</div></div>
       </button>
       <button class="pj-card reveal-scale" data-project="lombard">
         <div class="pj-img">
-          <img src="images/projects/lombard-cover.jpg" alt="ICICI Lombard communication by Yellow Productions" loading="lazy" />
+          <img src="images/projects/lombard-cover.jpg" alt="ICICI Lombard communication by The Yellowverse" loading="lazy" />
           <div class="pj-go">&#8599;</div>
         </div>
         <div class="pj-meta"><div class="pj-name">ICICI Lombard</div><div class="pj-tag">Communication &middot; 2025</div></div>
       </button>
       <button class="pj-card reveal-scale" data-project="kotak-rr">
         <div class="pj-img">
-          <img src="images/projects/kotak-rr-cover.jpg" alt="Kotak Life Rajkummar Rao campaign by Yellow Productions" loading="lazy" />
+          <img src="images/projects/kotak-rr-cover.jpg" alt="Kotak Life Rajkummar Rao campaign by The Yellowverse" loading="lazy" />
           <div class="pj-go">&#8599;</div>
         </div>
         <div class="pj-meta"><div class="pj-name">Kotak Life &times; Rajkummar Rao</div><div class="pj-tag">Celebrity Campaign &middot; 2024</div></div>
       </button>
       <button class="pj-card reveal-scale" data-project="zouk">
         <div class="pj-img">
-          <img src="images/zouk-cover.jpg" alt="Zouk brand campaign by Yellow Productions" loading="lazy" />
+          <img src="images/zouk-cover.jpg" alt="Zouk brand campaign by The Yellowverse" loading="lazy" />
           <div class="pj-go">&#8599;</div>
         </div>
         <div class="pj-meta"><div class="pj-name">Zouk</div><div class="pj-tag">Brand &amp; Campaign &middot; 2025</div></div>
       </button>
       <button class="pj-card reveal-scale" data-project="vedanta">
         <div class="pj-img">
-          <img src="images/vedanta-cover.jpg" alt="Vedanta and Hindustan Zinc communication by Yellow Productions" loading="lazy" />
+          <img src="images/vedanta-cover.jpg" alt="Vedanta and Hindustan Zinc communication by The Yellowverse" loading="lazy" />
           <div class="pj-go">&#8599;</div>
         </div>
         <div class="pj-meta"><div class="pj-name">Vedanta &amp; Hindustan Zinc</div><div class="pj-tag">Stakeholder Communication &middot; 2024</div></div>
       </button>
       <button class="pj-card reveal-scale" data-project="hdfc">
         <div class="pj-img">
-          <img src="images/projects/hdfc-cover.jpg" alt="HDFC Bank segmented communication by Yellow Productions" loading="lazy" />
+          <img src="images/projects/hdfc-cover.jpg" alt="HDFC Bank segmented communication by The Yellowverse" loading="lazy" />
           <div class="pj-go">&#8599;</div>
         </div>
         <div class="pj-meta"><div class="pj-name">HDFC Bank</div><div class="pj-tag">Segmented Newsletters &middot; 2024</div></div>
       </button>
       <button class="pj-card reveal-scale" data-project="tata">
         <div class="pj-img">
-          <img src="images/projects/tata-cover.jpg" alt="Tata Mutual Fund communication by Yellow Productions" loading="lazy" />
+          <img src="images/projects/tata-cover.jpg" alt="Tata Mutual Fund communication by The Yellowverse" loading="lazy" />
           <div class="pj-go">&#8599;</div>
         </div>
         <div class="pj-meta"><div class="pj-name">Tata Mutual Fund</div><div class="pj-tag">Investment Communication &middot; 2025</div></div>
       </button>
       <button class="pj-card reveal-scale" data-project="krown">
         <div class="pj-img">
-          <img src="images/projects/krown-cover.jpg" alt="Kotak Krown Awards by Yellow Productions" loading="lazy" />
+          <img src="images/projects/krown-cover.jpg" alt="Kotak Krown Awards by The Yellowverse" loading="lazy" />
           <div class="pj-go">&#8599;</div>
         </div>
         <div class="pj-meta"><div class="pj-name">Kotak Krown Awards</div><div class="pj-tag">Awards Programme &middot; 2025</div></div>

@@ -6,7 +6,7 @@
 <title>Stadium Branding Beyond the Sponsorship Logo — The Yellowverse</title>
 <meta name="description" content="Most stadium branding stops at a logo on a board. An essay from The Yellowverse on turning a stadium into a brand experience — for leagues, sponsors and fans." />
 <meta name="keywords" content="stadium branding, sports branding, league branding, fan experience design, sponsorship activation, stadium experience design" />
-<meta name="author" content="The Yellowverse — Yellow Productions" />
+<meta name="author" content="The Yellowverse" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0a0a0a" />
 <link rel="canonical" href="https://theyellowverse.com/writing-stadium-branding" />
@@ -28,8 +28,8 @@
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": "https://theyellowverse.com/#organization",
-  "name": "Yellow Productions",
-  "alternateName": ["The Yellowverse", "Theyellowverse"],
+  "name": "The Yellowverse",
+  "alternateName": ["Theyellowverse"],
   "url": "https://theyellowverse.com",
   "description": "A full-stack creative group specialising in brand design, campaigns, production and events across India and the Middle East since 2015.",
   "foundingDate": "2015",
@@ -57,7 +57,7 @@
   "about": "Sports & Experiential Branding",
   "inLanguage": "en",
   "author": {"@type": "Organization", "name": "The Yellowverse", "url": "https://theyellowverse.com"},
-  "publisher": {"@type": "Organization", "name": "Yellow Productions", "url": "https://theyellowverse.com"},
+  "publisher": {"@type": "Organization", "name": "The Yellowverse", "url": "https://theyellowverse.com"},
   "mainEntityOfPage": {"@type": "WebPage", "@id": "https://theyellowverse.com/writing-stadium-branding"}
 }
 </script>
@@ -130,7 +130,7 @@
   .drawer .grp{position:static}
   .drawer .grp-label{display:inline-flex;align-items:center;font-family:var(--serif);font-weight:360;font-size:clamp(30px,8vw,46px);letter-spacing:-.03em;color:#fff;text-transform:none;padding:.26rem 0;cursor:default}
   .drawer .grp-label .caret{display:none}
-  .drawer .grp-menu{position:static;opacity:1;visibility:visible;transform:none;background:none;border:none;box-shadow:none;padding:0;min-width:0}
+  .drawer .grp-menu{position:static;opacity:1;visibility:inherit;transform:none;background:none;border:none;box-shadow:none;padding:0;min-width:0}
   .drawer .grp-menu::before{display:none}
   .drawer .grp-menu a{padding:.18rem 0 .18rem 1.2rem;color:var(--gray-light)!important}
   .drawer .grp-menu a:hover{color:var(--yellow)!important}
@@ -226,6 +226,9 @@
     .next-card{flex-direction:column;align-items:flex-start;gap:1.2rem}
     .art-body > .wrap > p:first-of-type::first-letter{font-size:3.8em}
   }
+  /* menu: switch to the drawer before links can overflow (tablets, small laptops) */
+  @media(max-width:900px){.nav-links{display:none!important}.burger{display:block!important}}
+  @media(max-width:680px){.nav-in{padding-left:1.3rem;padding-right:1.3rem}}
 </style>
 </head>
 <body>
@@ -250,6 +253,7 @@
           <a href="/yellowdesigns"><div class="gm-name">Yellow Designs &amp; Services</div><div class="gm-loc">Muscat, Oman</div></a>
         </div>
       </div>
+      <a href="/writing" class="here">Writing</a>
       <a href="#contact">Contact us</a>
     </div>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">Menu</button>
@@ -267,9 +271,9 @@
   </div>
   <div class="drawer-links" role="navigation" aria-label="Site menu">
     <a href="/">Home</a>
-    <a href="/services">Services</a>
-    <a href="/work">Work</a>
-    <div class="grp">
+      <a href="/services">Services</a>
+      <a href="/work">Work</a>
+      <div class="grp">
         <span class="grp-label">The Group <span class="caret">&#9660;</span></span>
         <div class="grp-menu">
           <a href="/yellowproductions"><div class="gm-name">Yellow Productions</div><div class="gm-loc">Mumbai, India</div></a>
@@ -277,7 +281,8 @@
           <a href="/yellowdesigns"><div class="gm-name">Yellow Designs &amp; Services</div><div class="gm-loc">Muscat, Oman</div></a>
         </div>
       </div>
-    <a href="#contact">Contact us</a>
+      <a href="/writing" class="here">Writing</a>
+      <a href="#contact">Contact us</a>
   </div>
   <div class="drawer-foot">Mumbai &mdash; Delhi &mdash; Muscat</div>
 </div>
