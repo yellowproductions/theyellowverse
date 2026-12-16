@@ -102,7 +102,7 @@
   .drawer .grp-menu .gm-loc{display:none}
 
   /* HERO */
-  .lp-hero{background:var(--black);color:#fff;padding:9.5rem 0 4.5rem;position:relative;overflow:hidden}
+  .lp-hero{background:var(--black);color:#fff;padding:6rem 0 5rem;position:relative;overflow:hidden}
   .lp-hero .glow{position:absolute;top:-25%;right:-8%;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(255,212,0,.17),transparent 66%);pointer-events:none}
   .lp-back{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:2.4rem;transition:gap .2s ease}
   .lp-back:hover{gap:.85rem;color:var(--yellow)}
@@ -186,13 +186,76 @@
     .wrap,.nav-in{padding-left:1.3rem;padding-right:1.3rem}
     .nav-links{display:none}
     .burger{display:block}
-    .lp-hero{padding-top:8rem}
+    .lp-hero{padding-top:4.5rem}
+  }
+
+  /* WELCOME HERO (cream collage) */
+  .yw{--cream:#f5f0e6;background:var(--cream);color:var(--ink);position:relative;overflow:hidden;padding:6.2rem 0 0}
+  .yw .sun{position:absolute;top:-130px;left:-130px;width:300px;height:300px;border-radius:50%;background:var(--yellow);pointer-events:none}
+  .yw .dots{position:absolute;width:420px;height:420px;border-radius:50%;pointer-events:none;opacity:.5;
+    background:radial-gradient(circle,#111 1.6px,transparent 2px) 0 0/14px 14px;
+    -webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+  .yw .dots.d1{top:12%;right:4%}
+  .yw .dots.d2{bottom:-12%;left:2%;width:360px;height:360px}
+  .yw .burst{position:absolute;top:15%;right:9%;width:78px;pointer-events:none;transform-origin:0 100%;animation:ywPulse 2.4s ease-in-out infinite}
+  .yw .torn{position:absolute;left:-4%;right:-4%;bottom:9%;height:110px;background:#d92b2b;pointer-events:none;transform:rotate(-4deg);
+    clip-path:polygon(0 30%,6% 22%,12% 34%,19% 18%,27% 30%,35% 16%,44% 28%,52% 14%,61% 26%,70% 12%,79% 26%,88% 14%,95% 24%,100% 18%,100% 74%,93% 84%,85% 70%,76% 86%,67% 72%,58% 88%,49% 74%,40% 86%,31% 70%,22% 84%,13% 72%,5% 86%,0 76%)}
+  .yw-top{position:relative;z-index:3;text-align:center}
+  .yw .lp-back{color:var(--gray);margin-bottom:1.1rem}
+  .yw .lp-back:hover{color:var(--ink)}
+  .yw-eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gray);margin-bottom:1.3rem}
+  .yw-title{font-family:var(--serif);font-weight:360;font-size:clamp(44px,6.6vw,92px);line-height:.98;letter-spacing:-.04em;max-width:13ch;margin:0 auto}
+  .yw-title .hl{padding:0 .1em .04em}
+  .yw-sub{margin:1.5rem auto 0;max-width:46ch;font-size:clamp(15px,1.35vw,18px);line-height:1.65;color:var(--gray)}
+  /* card fan */
+  .fan{position:relative;z-index:2;height:clamp(250px,22vw,300px);margin-top:.4rem}
+  .fan a{position:absolute;left:50%;bottom:-24px;width:clamp(140px,13.5vw,190px);aspect-ratio:3/4;margin-left:calc(clamp(140px,13.5vw,190px)/-2);
+    border-radius:16px;overflow:hidden;background:#fff;border:5px solid #fff;box-shadow:0 22px 40px -18px rgba(0,0,0,.45);
+    transform-origin:50% 120%;transform:translateX(0) rotate(0deg);transition:transform .9s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}
+  .fan a img{width:100%;height:100%;object-fit:cover;border-radius:11px}
+  .fan a .lab{position:absolute;left:8px;right:8px;bottom:8px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    padding:.45rem .6rem;border-radius:100px;text-align:center;opacity:0;transform:translateY(6px);transition:opacity .25s ease,transform .25s ease}
+  .fan.open a{transform:translateX(var(--x)) rotate(var(--r))}
+  .fan.open a:hover{transform:translateX(var(--x)) translateY(-34px) rotate(calc(var(--r) * .4));z-index:9;box-shadow:0 34px 50px -20px rgba(0,0,0,.55)}
+  .fan a:hover .lab,.fan a:focus-visible .lab{opacity:1;transform:none}
+  /* stickers */
+  .sticker{position:absolute;z-index:4;background:var(--ink);color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    padding:.55rem .95rem;border-radius:100px;white-space:nowrap;box-shadow:0 8px 18px -8px rgba(0,0,0,.5);animation:ywFloat 5s ease-in-out infinite}
+  .sticker.y{background:var(--yellow);color:var(--ink)}
+  .sticker.s1{top:30%;left:9%;transform:rotate(-8deg)}
+  .sticker.s2{top:30%;right:11%;transform:rotate(7deg);animation-delay:-1.6s}
+  .sticker.s3{bottom:34%;left:11%;transform:rotate(5deg);animation-delay:-3.1s}
+  @keyframes ywFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+  @keyframes ywPulse{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(-4deg)}}
+  /* marquee strip */
+  .ystrip{background:var(--yellow);color:var(--ink);overflow:hidden;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);position:relative;z-index:5}
+  .ystrip-track{display:flex;width:max-content;animation:ywMarquee 38s linear infinite}
+  .ystrip:hover .ystrip-track{animation-play-state:paused}
+  .ystrip-set{display:flex;align-items:center;gap:2.2rem;padding:1.05rem 1.1rem}
+  .ystrip-set span{font-family:var(--display);font-weight:600;font-size:clamp(14px,1.35vw,18px);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+  .ystrip-set i{width:9px;height:9px;border-radius:50%;flex:none;background:var(--ink)}
+  @keyframes ywMarquee{to{transform:translateX(-50%)}}
+  @media(max-width:860px){
+    .sticker.s1,.sticker.s3{display:none}
+    .sticker.s2{top:auto;bottom:6%;right:6%}
+  }
+  @media(max-width:680px){
+    .yw{padding-top:6.5rem;min-height:auto}
+    .yw .burst,.yw .dots.d1,.sticker{display:none}
+    .fan{height:auto;display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem 1.3rem 2.2rem;margin-top:.6rem}
+    .fan a,.fan.open a{position:relative;left:auto;bottom:auto;margin:0;flex:none;width:62vw;transform:rotate(var(--r-m,0deg));scroll-snap-align:center}
+    .fan.open a:hover{transform:none}
+    .fan a .lab{opacity:1;transform:none}
+    .yw .torn{bottom:8%;height:80px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .fan a{transition:none}.sticker,.yw .burst{animation:none}.ystrip-track{animation:none}
   }
 </style>
 </head>
 <body>
 
-<nav id="nav" class="on-hero">
+<nav id="nav">
   <div class="nav-in">
     <a href="/" class="logo">
       <span class="sun" aria-hidden="true"></span>
@@ -236,12 +299,40 @@
   <div class="drawer-foot">Mumbai &mdash; Delhi &mdash; Muscat</div>
 </div>
 
-<header class="lp-hero" id="top">
+<header class="yw" id="top">
+  <div class="sun"></div>
+  <div class="dots d1"></div><div class="dots d2"></div>
+  <svg class="burst" viewBox="0 0 80 80" aria-hidden="true"><path d="M6 74 L44 6 L56 14 Z M10 76 L72 32 L78 44 Z M12 78 L78 66 L78 78 Z" fill="#ffd400"/></svg>
+  <div class="torn"></div>
+  <div class="wrap yw-top">
+    <a href="/#companies" class="lp-back">&#8592; The Group</a>
+    <div class="yw-eyebrow">Campaigns &amp; production studio &middot; Mumbai</div>
+    <h1 class="yw-title">Welcome to <span class="hl">Yellow</span> Productions</h1>
+    <p class="yw-sub">Campaigns, films, shoots and events &mdash; made to be seen.</p>
+  </div>
+  <span class="sticker s1">Mumbai, India</span>
+  <span class="sticker y s2">Since 2015</span>
+  <span class="sticker s3">Part of The Yellowverse</span>
+  <div class="fan" id="fan">
+    <a href="/kotak-rcb" style="--r:-21deg;--x:calc(-300% * .62)"><img src="images/kotak-rcb-cover.jpg" alt="Kotak Life x RCB" /><span class="lab">Kotak Life x RCB</span></a>
+    <a href="/icici-prudential" style="--r:-14deg;--x:calc(-200% * .62)"><img src="images/icici-sky-cover.jpg" alt="ICICI Prudential" /><span class="lab">ICICI Prudential</span></a>
+    <a href="/infinity" style="--r:-7deg;--x:calc(-100% * .62)"><img src="images/projects/infinity-03.jpg" alt="Kotak Life · Infinity" /><span class="lab">Kotak Life · Infinity</span></a>
+    <a href="/jindal-oman" style="--r:0deg;--x:calc(0% * .62)"><img src="images/jindal-steel-oman-cover.jpg" alt="Jindal Steel Oman" /><span class="lab">Jindal Steel Oman</span></a>
+    <a href="/jindal-football" style="--r:7deg;--x:calc(100% * .62)"><img src="images/jindal-football-cover.jpg" alt="Jindal Football" /><span class="lab">Jindal Football</span></a>
+    <a href="/work" style="--r:14deg;--x:calc(200% * .62)"><img src="images/projects/lombard-cover.jpg" alt="ICICI Lombard" /><span class="lab">ICICI Lombard</span></a>
+    <a href="/work" style="--r:21deg;--x:calc(300% * .62)"><img src="images/american-eagle-cover.jpg" alt="American Eagle" /><span class="lab">American Eagle</span></a>
+  </div>
+</header>
+
+<div class="ystrip" aria-label="Campaigns, Films, Image Banks, Shoots, Events, Exhibitions">
+  <div class="ystrip-track" aria-hidden="true"><div class="ystrip-set"><span>Campaigns</span><i></i><span>Films</span><i></i><span>Image Banks</span><i></i><span>Shoots</span><i></i><span>Events</span><i></i><span>Exhibitions</span><i></i><span>Since 2015</span><i></i></div><div class="ystrip-set"><span>Campaigns</span><i></i><span>Films</span><i></i><span>Image Banks</span><i></i><span>Shoots</span><i></i><span>Events</span><i></i><span>Exhibitions</span><i></i><span>Since 2015</span><i></i></div></div>
+</div>
+
+<section class="lp-hero">
   <div class="glow"></div>
   <div class="wrap">
-    <a href="/#companies" class="lp-back">&#8592; The Group</a>
     <div class="lp-eyebrow">Yellow Productions &middot; Mumbai</div>
-    <h1 class="lp-title">Campaigns, made to be seen.</h1>
+    <h2 class="lp-title">Campaigns, made to be seen.</h2>
     <p class="lp-sub">Yellow Productions is the campaigns and production studio of The Yellowverse. From the first idea to the final cut, we build advertising that earns attention — shoots, films, image banks, events and exhibitions, executed at scale.</p>
     <div class="lp-hero-meta">
       <span><b>Based in</b> &nbsp;Mumbai, India</span>
@@ -249,7 +340,7 @@
       <span><b>Since</b> &nbsp;2015</span>
     </div>
   </div>
-</header>
+</section>
 
 <section class="lp-sec">
   <div class="wrap">
@@ -405,11 +496,13 @@
   drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeD));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))closeD();});
 
+  const fan=document.getElementById('fan');
+  if(fan){requestAnimationFrame(()=>setTimeout(()=>fan.classList.add('open'),250));}
+
   const nav=document.getElementById('nav');
   const hero=document.getElementById('top');
   new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.isIntersecting){nav.classList.add('on-hero');nav.classList.remove('solid');}
-    else{nav.classList.remove('on-hero');nav.classList.add('solid');}
+    nav.classList.toggle('solid',!e.isIntersecting);
   }),{rootMargin:'-72px 0px 0px 0px'}).observe(hero);
 
   document.querySelectorAll('.lp-title, .lp-cta h2').forEach(h=>{
