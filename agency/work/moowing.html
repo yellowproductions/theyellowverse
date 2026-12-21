@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Moowing — Preview | The Yellowverse</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Spline+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>:root{--yellow:#ffd400;--paper:#fbfaf7;--ink:#111110;--gray:#6b6a66;--line:#e6e3dc;--serif:'Fraunces',Georgia,serif;--display:'Spline Sans',system-ui,sans-serif;--mono:'Spline Sans Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--display);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.wrap-n{max-width:780px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray)}
+.btn{display:inline-flex;align-items:center;gap:.55rem;border-radius:999px;padding:.95rem 1.5rem;font-weight:600;font-size:15px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.btn-y{background:var(--yellow);color:var(--ink)}
+.btn-wa{background:#25d366;color:#fff}
+.mock{background:#ff5a36;color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:.45rem 1rem}
+nav{position:sticky;top:0;z-index:50;background:rgba(17,17,16,.92);backdrop-filter:blur(10px);color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:1rem}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:.02em;font-size:15px;text-transform:uppercase}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--yellow);box-shadow:0 0 14px rgba(255,212,0,.7)}
+.nav-cta{display:flex;gap:.6rem}
+.nav-cta .btn{padding:.65rem 1.1rem;font-size:14px}
+
+/* BANNER */
+.banner{position:relative;min-height:min(78vh,720px);display:flex;align-items:flex-end;color:#fff;background:var(--ink);overflow:hidden}
+.banner-img{position:absolute;inset:0;background:var(--bg) center/cover no-repeat;transform:scale(1.02)}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,16,.25) 0%,rgba(17,17,16,.35) 40%,rgba(17,17,16,.92) 100%)}
+.banner-in{position:relative;z-index:2;padding-bottom:clamp(36px,6vw,72px);padding-top:120px;width:100%}
+.back{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.back:hover{color:var(--yellow)}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);margin-top:1.6rem}
+.banner h1{font-family:var(--serif);font-weight:360;font-size:clamp(36px,5.6vw,76px);line-height:1;letter-spacing:-.03em;margin-top:.8rem;max-width:960px}
+.client{font-size:clamp(16px,1.4vw,19px);color:#d8d6cf;margin-top:1rem}
+.banner-mark{position:absolute;z-index:2;right:clamp(18px,4vw,40px);top:24px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:.5rem}
+.banner-mark::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--yellow)}
+
+/* WATERMARK on every work image */
+.wm{position:relative;overflow:hidden;border-radius:10px;background:#ddd}
+.wm::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180'%3E%3Ctext x='150' y='95' text-anchor='middle' transform='rotate(-24 150 90)' font-family='Arial,Helvetica,sans-serif' font-size='17' font-weight='700' letter-spacing='3' fill='white' stroke='black' stroke-opacity='.35' stroke-width='.6'%3ETHE YELLOWVERSE%3C/text%3E%3C/svg%3E");background-size:300px 180px}
+.wm::before{content:"\25CF  The Yellowverse";position:absolute;z-index:2;right:10px;bottom:10px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(17,17,16,.7);padding:.3rem .55rem;border-radius:4px;pointer-events:none}
+.wm img{width:100%;height:auto;-webkit-user-drag:none;user-select:none}
+
+.meta{background:var(--ink);color:#fff;border-top:1px solid #2a2a28}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem;padding-top:1.8rem;padding-bottom:1.8rem}
+.meta h4{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow);margin-bottom:.4rem;font-weight:500}
+.meta p{font-size:14px;line-height:1.5;color:rgba(255,255,255,.85)}
+
+.story{padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(24px,4vw,48px)}
+.story .lead{font-family:var(--serif);font-size:clamp(21px,2.2vw,27px);line-height:1.4;letter-spacing:-.01em;margin-bottom:3rem}
+.cs-section{margin-bottom:3rem}
+.cs-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#a08600;margin-bottom:.8rem}
+.cs-h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.12;letter-spacing:-.02em;margin-bottom:1rem}
+.cs-p{font-size:17px;line-height:1.7;color:#33322f;margin-bottom:1rem}
+.cs-pull{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,30px);line-height:1.35;border-left:3px solid var(--yellow);padding-left:1.3rem;margin:3rem 0}
+.cs-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:3rem 0;background:var(--yellow);border-radius:12px;padding:1.6rem}
+.cs-num .fig{font-family:var(--serif);font-size:clamp(34px,4vw,48px);letter-spacing:-.02em;line-height:1}
+.cs-num .lab{font-size:13.5px;line-height:1.4;margin-top:.5rem}
+.did{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem}
+.did li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.55rem 1rem;font-size:14.5px}
+
+.gallery{padding:clamp(32px,5vw,64px) 0 clamp(64px,8vw,110px)}
+.shots{columns:2;column-gap:16px;margin-top:1.4rem}
+.shot{break-inside:avoid;margin-bottom:16px}
+
+.cta{background:var(--ink);color:#fff;padding:clamp(48px,7vw,90px) 0}
+.cta-in{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap}
+.cta .kicker{color:var(--yellow)}
+.cta h2{font-family:var(--serif);font-weight:360;font-size:clamp(32px,4.4vw,56px);letter-spacing:-.025em;margin-top:.6rem}
+.cta-btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.next{display:block;background:var(--yellow);padding:2.2rem 0}
+.next .kicker{color:#5a4d00;display:block}
+.next b{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.4vw,42px);letter-spacing:-.02em;display:block;margin-top:.4rem}
+footer{background:var(--ink);color:#9a988f;padding:3rem 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+footer b{color:#fff}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+.sticky-cta{display:none}
+@media (max-width:700px){
+  .nav-cta .btn-wa{display:none}
+  .shots{columns:1}
+  .cs-nums{grid-template-columns:1fr}
+  .banner{min-height:68vh}
+  .banner-mark{display:none}
+  .wa-float{display:none}
+  .sticky-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px;background:rgba(251,250,247,.96);border-top:1px solid var(--line)}
+  .sticky-cta .btn{justify-content:center;padding:.85rem}
+  footer{padding-bottom:6rem}
+}
+</style>
+</head>
+<body>
+<div class="mock">Preview &middot; hidden page &middot; not linked from theyellowverse.com</div>
+<nav><div class="wrap">
+  <a href="../" class="logo"><i></i>The Yellowverse</a>
+  <div class="nav-cta">
+    <a class="btn btn-wa" href="https://wa.me/917738225550?text=Hi%2C%20I%27d%20like%20to%20talk%20about%20a%20project" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>WhatsApp</a>
+    <a class="btn btn-y" href="../#contact">Get a proposal</a>
+  </div>
+</div></nav>
+
+<header class="banner wm-banner" style="--bg:url('/images/projects/moowing-cover.jpg')">
+  <div class="banner-img"></div>
+  <div class="wrap banner-in">
+    <a class="back" href="../#work">&larr; All work</a>
+    <div class="eyebrow">Packaging · Dairy</div>
+    <h1>Moowing</h1>
+    <div class="client">Packaging</div>
+  </div>
+  <div class="banner-mark">The Yellowverse</div>
+</header>
+
+<section class="meta"><div class="wrap meta-grid"><div><h4>Client</h4><p>Moowing</p></div><div><h4>Category</h4><p>Packaging</p></div><div><h4>Studio</h4><p>Perky Owl Designs</p></div></div></section>
+
+<main class="story wrap-n">
+  
+  <div class="cs-section"><div class="cs-kicker">The Story</div><p class="cs-p">Packaging for Moowing, a farm-fresh dairy brand, across processed cheese, cold coffee and yoghurt drinks. Dairy shelves are crowded and look alike, so we gave every pack the same playful cow mascot and bold wordmark — then let each variant own its colour, so a cappuccino, a mango yoghurt and a block of cheese still read as one family.</p></div><div class="cs-section"><div class="cs-kicker">What we did</div><ul class="did"><li>Processed cheese packs</li><li>Cold coffee bottle labels</li><li>Yoghurt drink labels</li><li>Variant colour system</li></ul></div>
+</main>
+
+<section class="gallery"><div class="wrap">
+  <div class="kicker">The work</div>
+  <div class="shots"><figure class="shot wm"><img src="/images/projects/moowing-g01.jpg" alt="Moowing — work by The Yellowverse" loading="lazy" /></figure><figure class="shot wm"><img src="/images/projects/moowing-g02.jpg" alt="Moowing — work by The Yellowverse" loading="lazy" /></figure><figure class="shot wm"><img src="/images/projects/moowing-g03.jpg" alt="Moowing — work by The Yellowverse" loading="lazy" /></figure><figure class="shot wm"><img src="/images/projects/moowing-g04.jpg" alt="Moowing — work by The Yellowverse" loading="lazy" /></figure></div>
+</div></section>
+
+<section class="cta"><div class="wrap cta-in">
+  <div><div class="kicker">Like what you see?</div><h2>Let&rsquo;s make yours next.</h2></div>
+  <div class="cta-btns"><a class="btn btn-y" href="../#contact">Get a proposal &rarr;</a><a class="btn btn-wa" href="https://wa.me/917738225550?text=Hi%2C%20I%27d%20like%20to%20talk%20about%20a%20project" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>WhatsApp us</a></div>
+</div></section>
+
+<a class="next" href="lombard.html"><div class="wrap"><span class="kicker">Next project</span><b>ICICI Lombard &rarr;</b></div></a>
+
+<footer><div class="wrap"><div><b>The Yellowverse</b><br />Yellow Productions &middot; Perky Owl Designs &middot; Yellow Designs &amp; Services</div><div>Mumbai &mdash; Delhi &mdash; Muscat<br />&copy; 2026 The Yellowverse</div></div></footer>
+<a class="wa-float" href="https://wa.me/917738225550?text=Hi%2C%20I%27d%20like%20to%20talk%20about%20a%20project" target="_blank" rel="noopener" aria-label="WhatsApp us"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+<div class="sticky-cta"><a class="btn btn-wa" href="https://wa.me/917738225550?text=Hi%2C%20I%27d%20like%20to%20talk%20about%20a%20project" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-y" href="../#contact">Get a proposal</a></div>
+<script>document.addEventListener('contextmenu',e=>{if(e.target.closest('.wm,.banner'))e.preventDefault();});</script>
+</body>
+</html>
