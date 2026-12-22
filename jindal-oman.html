@@ -189,6 +189,13 @@
   /* menu: switch to the drawer before links can overflow (tablets, small laptops) */
   @media(max-width:900px){.nav-links{display:none!important}.burger{display:block!important}}
   @media(max-width:680px){.nav-in{padding-left:1.3rem;padding-right:1.3rem}}
+
+  /* BANNER */
+  .cs-banner{margin:0;background:var(--black);line-height:0}
+  .cs-banner img{width:100%;height:clamp(240px,52vw,620px);object-fit:cover;display:block}
+  /* WHAT WE DID */
+  .cs-did{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}
+  .cs-did li{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:999px;padding:.55rem 1rem}
 </style>
 </head>
 <body>
@@ -255,6 +262,8 @@
     <p class="cs-lead">Steel is a category that competes on tonnage and price. Jindal briefed us to build brand identities from scratch across six entities in Oman — and we built something that sells above the market.</p>
   </div>
 </header>
+
+<figure class="cs-banner"><img src="images/projects/jindal-oman-01.jpg" alt="Jindal Steel — Sultanate of Oman — work by The Yellowverse" fetchpriority="high" /></figure>
 
 <section class="cs-meta">
   <div class="wrap">

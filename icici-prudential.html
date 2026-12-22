@@ -189,6 +189,13 @@
   /* menu: switch to the drawer before links can overflow (tablets, small laptops) */
   @media(max-width:900px){.nav-links{display:none!important}.burger{display:block!important}}
   @media(max-width:680px){.nav-in{padding-left:1.3rem;padding-right:1.3rem}}
+
+  /* BANNER */
+  .cs-banner{margin:0;background:var(--black);line-height:0}
+  .cs-banner img{width:100%;height:clamp(240px,52vw,620px);object-fit:cover;display:block}
+  /* WHAT WE DID */
+  .cs-did{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}
+  .cs-did li{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:999px;padding:.55rem 1rem}
 </style>
 </head>
 <body>
@@ -255,6 +262,8 @@
     <p class="cs-lead">ICICI Prudential needed launch creative across a full range of products. We anchored it on one face — Suryakumar Yadav, “Mr. 360” — and turned a 25-minute window with him into a full campaign’s worth of craft.</p>
   </div>
 </header>
+
+<figure class="cs-banner"><img src="images/projects/sky-01.jpg" alt="ICICI Prudential Life — work by The Yellowverse" fetchpriority="high" /></figure>
 
 <section class="cs-meta">
   <div class="wrap">
