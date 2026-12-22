@@ -139,10 +139,13 @@
   form .btn{justify-content:center;width:100%;padding:1.05rem}
   .note{font-size:12.5px;color:var(--gray);text-align:center}
   .sent{display:none;grid-column:1/-1;background:#fff8cc;border-radius:8px;padding:1rem;font-size:14px}
+  .sent.err{background:#ffe4dc}
+  .sent a,.note a{text-decoration:underline}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 
   footer{background:var(--ink);color:#9a988f;padding:3rem 0;font-size:14px}
   footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
-  footer b{color:#fff}
+  footer b,footer a{color:#fff}
 
   .wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
   .wa-float svg{width:30px;height:30px;fill:#fff}
@@ -345,17 +348,18 @@
         <p><b>Suriti Arora</b>, Founder<br />Every brief gets senior attention from the first call.</p>
       </div>
     </div>
-    <form id="lead">
-      <div><label for="f1">Your name</label><input id="f1" required /></div>
-      <div><label for="f2">Company</label><input id="f2" /></div>
-      <div><label for="f3">Phone / WhatsApp</label><input id="f3" type="tel" required /></div>
-      <div><label for="f4">Email</label><input id="f4" type="email" /></div>
+    <form id="lead" novalidate>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" />
+      <div><label for="f1">Your name</label><input id="f1" name="name" autocomplete="name" required /></div>
+      <div><label for="f2">Company</label><input id="f2" name="company" autocomplete="organization" /></div>
+      <div><label for="f3">Phone / WhatsApp</label><input id="f3" name="phone" type="tel" autocomplete="tel" required /></div>
+      <div><label for="f4">Email</label><input id="f4" name="email" type="email" autocomplete="email" /></div>
       <div class="full"><label for="f5">What do you need?</label>
-        <select id="f5"><option>AI videos &amp; creatives</option><option>Campaign &amp; social media</option><option>Branding &amp; packaging</option><option>Shoot / image bank</option><option>Event or exhibition stall</option><option>Website</option><option>Not sure yet</option></select></div>
-      <div class="full"><label for="f6">Tell us a little more</label><textarea id="f6" placeholder="Your brand, the goal, any deadline…"></textarea></div>
-      <div class="full"><button class="btn btn-y" type="submit">Send enquiry &rarr;</button></div>
-      <p class="note full">Goes straight to our sales team. We never share your details.</p>
-      <div class="sent" id="sent">Mock-up: the form isn't connected yet. On the real site this sends the enquiry to sales@yellowproductions.co.in.</div>
+        <select id="f5" name="service"><option>AI videos &amp; creatives</option><option>Campaign &amp; social media</option><option>Branding &amp; packaging</option><option>Shoot / image bank</option><option>Event or exhibition stall</option><option>Website</option><option>Not sure yet</option></select></div>
+      <div class="full"><label for="f6">Tell us a little more</label><textarea id="f6" name="message" placeholder="Your brand, the goal, any deadline…"></textarea></div>
+      <div class="full"><button class="btn btn-y" type="submit" id="sendbtn">Send enquiry &rarr;</button></div>
+      <p class="note full">Goes straight to our sales team. We never sell your details. <a href="privacy.html">Privacy Policy</a></p>
+      <div class="sent" id="sent" role="status" aria-live="polite"></div>
     </form>
   </div>
 </section>
@@ -363,7 +367,7 @@
 <footer>
   <div class="wrap">
     <div><b>The Yellowverse</b><br />Yellow Productions &middot; Perky Owl Designs &middot; Yellow Designs &amp; Services</div>
-    <div>Mumbai &mdash; Delhi &mdash; Muscat<br />&copy; 2026 The Yellowverse</div>
+    <div>Mumbai &mdash; Delhi &mdash; Muscat<br />&copy; 2026 The Yellowverse &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></div>
   </div>
 </footer>
 
@@ -383,7 +387,39 @@
     const f=c.dataset.f;
     document.querySelectorAll('.tile').forEach(tl=>tl.classList.toggle('hide',f!=='all'&&!tl.dataset.f.split(' ').includes(f)));
   }));
-  document.getElementById('lead').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').style.display='block';});
+  /* Enquiry form -> sales@yellowproductions.co.in
+     With a Web3Forms access key it sends directly. Until then it opens the
+     visitor's email app with the enquiry filled in, addressed to sales@. */
+  const W3F_KEY='';
+  const SALES='sales@yellowproductions.co.in';
+  const WA_LINK='https://wa.me/917738225550?text=Hi%2C%20I%27d%20like%20to%20talk%20about%20a%20project';
+  const form=document.getElementById('lead'), sent=document.getElementById('sent'), btn=document.getElementById('sendbtn');
+  const say=(html,err)=>{sent.innerHTML=html;sent.classList.toggle('err',!!err);sent.style.display='block';};
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(form.botcheck.checked) return;
+    const d=Object.fromEntries(new FormData(form)); delete d.botcheck;
+    if(!d.name.trim()||!d.phone.trim()){say('Please add your name and a phone or WhatsApp number so we can reach you.',true);(d.name.trim()?form.phone:form.name).focus();return;}
+    if(d.email&&!form.email.checkValidity()){say('That email address doesn\'t look right. Please check it, or leave it empty.',true);form.email.focus();return;}
+    const subject='New enquiry from '+d.name+(d.company?' ('+d.company+')':'')+' — '+d.service;
+    if(!W3F_KEY){
+      const body=['Name: '+d.name,'Company: '+(d.company||'-'),'Phone / WhatsApp: '+d.phone,'Email: '+(d.email||'-'),'Service: '+d.service,'','Message:',d.message||'-','','Sent from theyellowverse.com/agency'].join('\n');
+      location.href='mailto:'+SALES+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      say('Your email app should open with your enquiry ready to send. Just press <b>Send</b>.<br />Didn\'t open? <a href="'+WA_LINK+'" target="_blank" rel="noopener">WhatsApp us</a> or email <a href="mailto:'+SALES+'">'+SALES+'</a>.');
+      return;
+    }
+    btn.disabled=true; btn.textContent='Sending…';
+    try{
+      const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3F_KEY,subject,from_name:'The Yellowverse website',replyto:d.email||undefined,...d,page:location.href})});
+      const j=await r.json();
+      if(!j.success) throw new Error(j.message||'failed');
+      form.reset();
+      say('Thank you, '+d.name.split(' ')[0].replace(/[<>&]/g,'')+'. Your enquiry has reached our team, and we\'ll get back to you soon.');
+      if(window.gtag) gtag('event','generate_lead',{method:'form'});
+    }catch(err){
+      say('Sorry, that didn\'t go through. Please <a href="'+WA_LINK+'" target="_blank" rel="noopener">WhatsApp us</a> or email <a href="mailto:'+SALES+'">'+SALES+'</a>.',true);
+    }finally{btn.disabled=false; btn.innerHTML='Send enquiry &rarr;';}
+  });
 </script>
 </body>
 </html>
